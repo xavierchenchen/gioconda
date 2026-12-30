@@ -1,0 +1,6697 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hant" class="scroll-smooth">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>GIOCONDA — Nocturnal Cocktail & Whisky Salon</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=Noto+Serif+TC:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+
+    tailwind.config = {
+
+      theme: {
+
+        extend: {
+
+          colors: {
+
+            obsidian: '#0B0B0D',
+
+            charcoal: '#121216',
+
+            panel: '#16161B',
+
+            silver: '#D4D4D8',
+
+            muted: '#8E8E98',
+
+            champagne: '#C8B288',
+
+            champagneDim: 'rgba(200, 178, 136, 0.28)',
+
+          },
+
+          fontFamily: {
+
+            serif: ['"Cormorant Garamond"', '"Noto Serif TC"', 'serif'],
+
+            sans: ['"Inter"', '"Noto Serif TC"', 'sans-serif'],
+
+          },
+
+        },
+
+      },
+
+    };
+
+  </script>
+
+  <style>
+
+    :root {
+
+      color-scheme: dark;
+
+    }
+
+    body {
+
+      background-color: #0B0B0D;
+
+      color: #D4D4D8;
+
+      font-family: "Inter", "Noto Serif TC", sans-serif;
+
+      overflow-x: hidden;
+
+    }
+
+    /* 微妙的藝廊噪點與香檳金光暈 */
+
+    .gallery-bg {
+
+      background-image:
+
+        radial-gradient(circle at 50% 0%, rgba(200, 178, 136, 0.08), transparent 55%),
+
+        radial-gradient(circle at 85% 35%, rgba(255, 255, 255, 0.025), transparent 45%);
+
+    }
+
+    .menu-card {
+
+      background: linear-gradient(180deg, rgba(22, 22, 27, 0.92) 0%, rgba(15, 15, 19, 0.96) 100%);
+
+      border: 1px solid rgba(212, 212, 216, 0.11);
+
+      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+
+    }
+
+    .menu-card:hover {
+
+      transform: translateY(-3px);
+
+      border-color: rgba(200, 178, 136, 0.45);
+
+      box-shadow: 0 18px 36px -18px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(200, 178, 136, 0.12);
+
+    }
+
+    .hairline {
+
+      border-color: rgba(212, 212, 216, 0.12);
+
+    }
+
+    .champagne-line {
+
+      background: linear-gradient(90deg, transparent, rgba(200, 178, 136, 0.55), transparent);
+
+    }
+
+    /* 自訂捲軸 */
+
+    ::-webkit-scrollbar {
+
+      width: 8px;
+
+      height: 8px;
+
+    }
+
+    ::-webkit-scrollbar-track {
+
+      background: #0B0B0D;
+
+    }
+
+    ::-webkit-scrollbar-thumb {
+
+      background: #27272F;
+
+      border-radius: 9999px;
+
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+
+      background: #C8B288;
+
+    }
+
+  </style>
+
+</head>
+
+<body class="gallery-bg min-h-screen antialiased selection:bg-champagne/30 selection:text-white">
+
+
+
+  <!-- 頂部閱讀進度條 -->
+
+  <div class="fixed top-0 left-0 right-0 z-50 h-[2px] bg-white/5">
+
+    <div id="scroll-progress" class="h-full w-0 bg-champagne transition-[width] duration-150"></div>
+
+  </div>
+
+
+
+  <!-- 導覽列 -->
+
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-obsidian/80 border-b hairline">
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+
+      <a href="#hero" class="flex items-baseline gap-2.5 group shrink-0">
+
+        <span class="font-serif text-xl sm:text-2xl tracking-[0.26em] text-silver group-hover:text-champagne transition-colors">
+
+          GIOCONDA
+
+        </span>
+
+        <span class="hidden md:inline text-[11px] uppercase tracking-[0.22em] text-muted">Salon</span>
+
+      </a>
+
+
+
+      <nav aria-label="主要導覽" class="hidden lg:flex items-center gap-7 text-xs tracking-[0.18em] uppercase text-muted">
+
+        <a href="#cocktails" class="hover:text-champagne transition-colors">調酒</a>
+
+        <a href="#wines" class="hover:text-champagne transition-colors">紅白酒</a>
+
+        <a href="#whisky" class="hover:text-champagne transition-colors">威士忌</a>
+
+        <a href="#bites" class="hover:text-champagne transition-colors">炸物小點</a>
+
+        <a href="#wishboard" class="hover:text-champagne transition-colors">許願留言板</a>
+
+      </nav>
+
+
+
+      <div class="flex items-center gap-2">
+
+        <a href="#wishboard" class="rounded-full border border-champagne/40 px-3.5 py-1.5 text-xs tracking-[0.14em] text-champagne hover:bg-champagne hover:text-obsidian transition-colors">
+
+          我要許願
+
+        </a>
+
+        <button id="mobile-menu-btn" type="button" aria-label="開啟選單" class="lg:hidden rounded-lg border hairline p-2 text-silver hover:border-champagne/50">
+
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+
+          </svg>
+
+        </button>
+
+      </div>
+
+    </div>
+
+
+
+    <!-- 手機版導覽 -->
+
+    <div id="mobile-menu" class="hidden lg:hidden border-t hairline bg-obsidian/95 px-4 py-3">
+
+      <div class="flex flex-wrap gap-2 text-xs">
+
+        <a href="#cocktails" class="mobile-nav-link rounded-full border hairline px-3 py-1.5 text-silver hover:border-champagne/50">調酒</a>
+
+        <a href="#wines" class="mobile-nav-link rounded-full border hairline px-3 py-1.5 text-silver hover:border-champagne/50">紅白酒</a>
+
+        <a href="#whisky" class="mobile-nav-link rounded-full border hairline px-3 py-1.5 text-silver hover:border-champagne/50">威士忌</a>
+
+        <a href="#bites" class="mobile-nav-link rounded-full border hairline px-3 py-1.5 text-silver hover:border-champagne/50">炸物小點</a>
+
+        <a href="#wishboard" class="mobile-nav-link rounded-full border hairline px-3 py-1.5 text-silver hover:border-champagne/50">許願留言板</a>
+
+      </div>
+
+    </div>
+
+  </header>
+
+
+
+  <!-- Hero 主視覺 -->
+
+  <section id="hero" class="relative pt-20 pb-16 sm:pt-28 sm:pb-24 px-4 sm:px-6 border-b hairline">
+
+    <div class="max-w-4xl mx-auto text-center">
+
+      <p class="text-[11px] sm:text-xs uppercase tracking-[0.38em] text-champagne/90 mb-5">
+
+        Nocturnal Cocktail &amp; Whisky Salon
+
+      </p>
+
+      <h1 class="font-serif text-5xl sm:text-7xl md:text-8xl font-normal tracking-[0.22em] text-silver pl-[0.22em]">
+
+        GIOCONDA
+
+      </h1>
+
+      <div class="champagne-line h-px w-44 sm:w-64 mx-auto my-7"></div>
+
+      <p class="max-w-2xl mx-auto text-sm sm:text-base leading-relaxed text-muted font-light">
+
+        在靜謐的深色光影裡，為每一杯烈酒、每一款風土與每一口酥脆留白。
+
+        探索我們的深夜酒單，或於下方留下你想在下一季遇見的風味許願。
+
+      </p>
+
+
+
+      <!-- 快速統計 -->
+
+      <div class="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-2xl mx-auto text-left">
+
+        <div class="rounded-xl border hairline bg-panel/70 px-4 py-3">
+
+          <div class="font-serif text-2xl text-champagne">10</div>
+
+          <div class="text-xs text-muted mt-0.5">Signatures &amp; Classics</div>
+
+        </div>
+
+        <div class="rounded-xl border hairline bg-panel/70 px-4 py-3">
+
+          <div class="font-serif text-2xl text-champagne">4 + 4</div>
+
+          <div class="text-xs text-muted mt-0.5">Red &amp; White Wines</div>
+
+        </div>
+
+        <div class="rounded-xl border hairline bg-panel/70 px-4 py-3">
+
+          <div class="font-serif text-2xl text-champagne">10</div>
+
+          <div class="text-xs text-muted mt-0.5">Global Whiskies</div>
+
+        </div>
+
+        <div class="rounded-xl border hairline bg-panel/70 px-4 py-3">
+
+          <div class="font-serif text-2xl text-champagne">4</div>
+
+          <div class="text-xs text-muted mt-0.5">Crispy Night Bites</div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- 全站搜尋與分類篩選列 -->
+
+  <section class="sticky top-16 z-30 backdrop-blur-md bg-obsidian/85 border-b hairline">
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+
+      <div id="category-filters" class="flex items-center gap-2 overflow-x-auto pb-1 md:pb-0">
+
+        <button data-filter="all" class="filter-btn active rounded-full px-3.5 py-1.5 text-xs tracking-wider border border-champagne bg-champagne text-obsidian font-medium shrink-0 transition-colors">
+
+          全部酒單
+
+        </button>
+
+        <button data-filter="cocktail" class="filter-btn rounded-full px-3.5 py-1.5 text-xs tracking-wider border hairline text-silver hover:border-champagne/50 shrink-0 transition-colors">
+
+          調酒 (10)
+
+        </button>
+
+        <button data-filter="red" class="filter-btn rounded-full px-3.5 py-1.5 text-xs tracking-wider border hairline text-silver hover:border-champagne/50 shrink-0 transition-colors">
+
+          紅酒 (4)
+
+        </button>
+
+        <button data-filter="white" class="filter-btn rounded-full px-3.5 py-1.5 text-xs tracking-wider border hairline text-silver hover:border-champagne/50 shrink-0 transition-colors">
+
+          白酒 (4)
+
+        </button>
+
+        <button data-filter="whisky" class="filter-btn rounded-full px-3.5 py-1.5 text-xs tracking-wider border hairline text-silver hover:border-champagne/50 shrink-0 transition-colors">
+
+          威士忌 (10)
+
+        </button>
+
+        <button data-filter="bite" class="filter-btn rounded-full px-3.5 py-1.5 text-xs tracking-wider border hairline text-silver hover:border-champagne/50 shrink-0 transition-colors">
+
+          炸物小點 (4)
+
+        </button>
+
+      </div>
+
+
+
+      <div class="relative w-full md:w-72 shrink-0">
+
+        <input
+
+          id="menu-search"
+
+          type="search"
+
+          placeholder="搜尋酒款、產地、口感或炸物..."
+
+          class="w-full rounded-full bg-panel border hairline pl-9 pr-8 py-1.5 text-xs sm:text-sm text-silver placeholder:text-muted focus:outline-none focus:border-champagne/70"
+
+        />
+
+        <svg class="w-4 h-4 text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+
+        </svg>
+
+        <button id="clear-search" type="button" title="清除搜尋" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-muted hover:text-silver">
+
+          ✕
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- 主內容：酒單與炸物 -->
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-16 space-y-20">
+
+
+
+    <!-- 搜尋結果提示（僅在搜尋或篩選時顯示） -->
+
+    <div id="filter-status" class="hidden flex items-center justify-between rounded-xl border hairline bg-panel/60 px-4 py-3 text-xs sm:text-sm text-muted">
+
+      <span id="filter-status-text"></span>
+
+      <button id="reset-filters" type="button" class="text-champagne hover:underline ml-4 shrink-0">重設篩選</button>
+
+    </div>
+
+
+
+    <!-- 1. 調酒 -->
+
+    <section id="cocktails" data-section="cocktail" class="menu-section scroll-mt-32">
+
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-8 pb-4 border-b hairline">
+
+        <div>
+
+          <p class="text-[11px] uppercase tracking-[0.28em] text-champagne">01 / Cocktails</p>
+
+          <h2 class="font-serif text-3xl sm:text-4xl text-silver mt-1">調酒精選</h2>
+
+        </div>
+
+        <p class="text-xs text-muted">點擊任一酒款卡片，查看風味結構與調製故事</p>
+
+      </div>
+
+      <div id="cocktails-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+
+    </section>
+
+
+
+    <!-- 2. 紅白酒 -->
+
+    <section id="wines" data-section="wine" class="menu-section scroll-mt-32 space-y-12">
+
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b hairline">
+
+        <div>
+
+          <p class="text-[11px] uppercase tracking-[0.28em] text-champagne">02 / Cellar Selection</p>
+
+          <h2 class="font-serif text-3xl sm:text-4xl text-silver mt-1">紅酒與白酒</h2>
+
+        </div>
+
+        <p class="text-xs text-muted">各精選 4 款，標示產地、品種與口感輪廓</p>
+
+      </div>
+
+
+
+      <div id="red-wine-block" data-section="red" class="menu-section">
+
+        <h3 class="font-serif text-2xl text-silver mb-5 flex items-center gap-3">
+
+          <span class="w-2 h-2 rounded-full bg-champagne/80"></span>
+
+          紅酒 Red Wines
+
+        </h3>
+
+        <div id="red-wines-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+
+      </div>
+
+
+
+      <div id="white-wine-block" data-section="white" class="menu-section">
+
+        <h3 class="font-serif text-2xl text-silver mb-5 flex items-center gap-3">
+
+          <span class="w-2 h-2 rounded-full bg-silver/60"></span>
+
+          白酒 White Wines
+
+        </h3>
+
+        <div id="white-wines-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- 3. 威士忌 -->
+
+    <section id="whisky" data-section="whisky" class="menu-section scroll-mt-32">
+
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-8 pb-4 border-b hairline">
+
+        <div>
+
+          <p class="text-[11px] uppercase tracking-[0.28em] text-champagne">03 / Whisky Cabinet</p>
+
+          <h2 class="font-serif text-3xl sm:text-4xl text-silver mt-1">威士忌收藏</h2>
+
+        </div>
+
+        <p class="text-xs text-muted">涵蓋蘇格蘭、日本、美國與愛爾蘭產區</p>
+
+      </div>
+
+      <div id="whisky-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+
+    </section>
+
+
+
+    <!-- 4. 炸物小點 -->
+
+    <section id="bites" data-section="bite" class="menu-section scroll-mt-32">
+
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-8 pb-4 border-b hairline">
+
+        <div>
+
+          <p class="text-[11px] uppercase tracking-[0.28em] text-champagne">04 / Crispy Bites</p>
+
+          <h2 class="font-serif text-3xl sm:text-4xl text-silver mt-1">炸物小點</h2>
+
+        </div>
+
+        <p class="text-xs text-muted">現炸酥脆、份量俐落，專為佐酒而生</p>
+
+      </div>
+
+      <div id="bites-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+
+    </section>
+
+
+
+    <!-- 5. 互動許願留言板 -->
+
+    <section id="wishboard" class="scroll-mt-24 pt-6">
+
+      <div class="rounded-2xl border border-champagne/25 bg-panel/85 p-6 sm:p-10 shadow-2xl">
+
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 border-b hairline">
+
+          <div>
+
+            <p class="text-[11px] uppercase tracking-[0.28em] text-champagne">05 / Guest Wishboard</p>
+
+            <h2 class="font-serif text-3xl sm:text-4xl text-silver mt-1">許願留言板</h2>
+
+            <p class="text-xs sm:text-sm text-muted mt-2 max-w-xl">
+
+              今晚想喝哪一杯沒寫在酒單上的調酒？或是想配什麼炸物？留下你的許願，內容會保存在你的瀏覽器本機（localStorage）。
+
+            </p>
+
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+
+            <button id="reset-demo-wishes" type="button" class="rounded-lg border hairline px-3 py-1.5 text-xs text-muted hover:text-silver hover:border-champagne/50 transition-colors">
+
+              重設範例留言
+
+            </button>
+
+          </div>
+
+        </div>
+
+
+
+        <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+          <!-- 表單 -->
+
+          <form id="wish-form" class="lg:col-span-5 space-y-4">
+
+            <div>
+
+              <label for="wish-nickname" class="block text-xs uppercase tracking-wider text-muted mb-1.5">暱稱 *</label>
+
+              <input id="wish-nickname" type="text" required maxlength="24" placeholder="例如：深夜旅人 / Clara"
+
+                class="w-full rounded-xl bg-obsidian border hairline px-3.5 py-2.5 text-sm text-silver placeholder:text-muted/60 focus:outline-none focus:border-champagne" />
+
+            </div>
+
+
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+
+              <div>
+
+                <label for="wish-category" class="block text-xs uppercase tracking-wider text-muted mb-1.5">許願類別</label>
+
+                <select id="wish-category" class="w-full rounded-xl bg-obsidian border hairline px-3.5 py-2.5 text-sm text-silver focus:outline-none focus:border-champagne">
+
+                  <option value="調酒">調酒</option>
+
+                  <option value="食物">食物</option>
+
+                  <option value="其他">其他</option>
+
+                </select>
+
+              </div>
+
+              <div>
+
+                <label for="wish-item" class="block text-xs uppercase tracking-wider text-muted mb-1.5">想許願的品項 *</label>
+
+                <input id="wish-item" type="text" required maxlength="50" placeholder="例如：桂花烏龍琴酒通寧"
+
+                  class="w-full rounded-xl bg-obsidian border hairline px-3.5 py-2.5 text-sm text-silver placeholder:text-muted/60 focus:outline-none focus:border-champagne" />
+
+              </div>
+
+            </div>
+
+
+
+            <div>
+
+              <label for="wish-note" class="block text-xs uppercase tracking-wider text-muted mb-1.5">口感偏好或備註</label>
+
+              <textarea id="wish-note" rows="3" maxlength="180" placeholder="例如：希望酸度高一點、不要太甜，或想配松露薯條..."
+
+                class="w-full rounded-xl bg-obsidian border hairline px-3.5 py-2.5 text-sm text-silver placeholder:text-muted/60 focus:outline-none focus:border-champagne resize-none"></textarea>
+
+            </div>
+
+
+
+            <div id="wish-feedback" class="hidden rounded-lg border border-champagne/40 bg-champagne/10 px-3.5 py-2 text-xs text-champagne"></div>
+
+
+
+            <button type="submit" class="w-full rounded-xl bg-champagne text-obsidian font-medium py-2.5 text-sm tracking-wider hover:bg-champagne/90 transition-colors">
+
+              送出許願
+
+            </button>
+
+          </form>
+
+
+
+          <!-- 留言牆 -->
+
+          <div class="lg:col-span-7 space-y-4">
+
+            <div class="flex flex-wrap items-center justify-between gap-2">
+
+              <div id="wish-filters" class="flex flex-wrap items-center gap-1.5">
+
+                <button type="button" data-wish-filter="全部" class="wish-filter-btn rounded-full px-3 py-1 text-xs border border-champagne bg-champagne text-obsidian font-medium">全部</button>
+
+                <button type="button" data-wish-filter="調酒" class="wish-filter-btn rounded-full px-3 py-1 text-xs border hairline text-muted hover:text-silver">調酒</button>
+
+                <button type="button" data-wish-filter="食物" class="wish-filter-btn rounded-full px-3 py-1 text-xs border hairline text-muted hover:text-silver">食物</button>
+
+                <button type="button" data-wish-filter="其他" class="wish-filter-btn rounded-full px-3 py-1 text-xs border hairline text-muted hover:text-silver">其他</button>
+
+              </div>
+
+              <span id="wish-count" class="text-xs text-muted"></span>
+
+            </div>
+
+
+
+            <div id="wish-list" class="space-y-3 max-h-[520px] overflow-y-auto pr-1"></div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+
+  <!-- 頁尾 -->
+
+  <footer class="border-t hairline mt-16 py-10 px-4 sm:px-6 text-center text-xs text-muted">
+
+    <div class="max-w-4xl mx-auto space-y-2">
+
+      <div class="font-serif text-lg tracking-[0.28em] text-silver">GIOCONDA</div>
+
+      <p>理性飲酒 · 未滿十八歲請勿飲酒 · 禁止酒駕</p>
+
+      <p class="text-[11px] text-muted/70">Interactive Salon Concept — Local Wishboard Powered by localStorage</p>
+
+    </div>
+
+  </footer>
+
+
+
+  <!-- 詳情抽屜 / Modal -->
+
+  <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+
+    <div class="relative w-full max-w-lg rounded-2xl border border-champagne/35 bg-panel p-6 sm:p-8 shadow-2xl">
+
+      <button id="close-modal" type="button" aria-label="關閉視窗" class="absolute top-4 right-4 rounded-lg border hairline p-1.5 text-muted hover:text-silver hover:border-champagne/50">
+
+        ✕
+
+      </button>
+
+      <p id="modal-kicker" class="text-[11px] uppercase tracking-[0.25em] text-champagne"></p>
+
+      <h3 id="modal-title" class="font-serif text-3xl text-silver mt-1"></h3>
+
+      <p id="modal-subtitle" class="text-xs sm:text-sm text-muted mt-1"></p>
+
+      <div class="champagne-line h-px w-full my-5"></div>
+
+      <div id="modal-body" class="space-y-4 text-sm leading-relaxed text-silver/90"></div>
+
+      <div class="mt-6 flex flex-wrap items-center justify-between gap-3 pt-4 border-t hairline">
+
+        <button id="modal-wish-btn" type="button" class="rounded-lg border border-champagne/50 px-4 py-2 text-xs tracking-wider text-champagne hover:bg-champagne hover:text-obsidian transition-colors">
+
+          以此品項去許願
+
+        </button>
+
+        <button id="modal-done-btn" type="button" class="rounded-lg bg-white/10 px-4 py-2 text-xs text-silver hover:bg-white/15 transition-colors">
+
+          關閉
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- 回到頂部按鈕 -->
+
+  <button id="back-to-top" type="button" aria-label="回到頂部"
+
+    class="fixed bottom-5 right-5 z-30 hidden rounded-full border border-champagne/40 bg-panel/90 p-3 text-champagne shadow-lg backdrop-blur hover:bg-champagne hover:text-obsidian transition-colors">
+
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+
+    </svg>
+
+  </button>
+
+
+
+  <script>
+
+    // ==================== 酒單與餐點資料 ====================
+
+    const MENU_DATA = {
+
+      cocktails: [
+
+        {
+
+          id: 'c-1',
+
+          category: 'cocktail',
+
+          name: 'Gioconda Signature',
+
+          en: 'Velvet Fig Negroni',
+
+          tag: '招牌調酒 · 微苦木質',
+
+          meta: '基酒：琴酒、黑無花果浸泡金巴利、甜苦艾酒',
+
+          taste: '前段帶熟黑無花果與焙茶香氣，中段苦韻圓潤不刺喉，尾韻留下雪松與可可豆微甜。',
+
+          story: '以低調微笑為靈感，把傳統 Negroni 的銳利草本收斂成絲絨般的夜晚開場。'
+
+        },
+
+        {
+
+          id: 'c-2',
+
+          category: 'cocktail',
+
+          name: 'Smoked Old Fashioned',
+
+          en: 'Applewood Old Fashioned',
+
+          tag: '經典重塑 · 煙燻焦糖',
+
+          meta: '基酒：波本威士忌、楓糖、安格式苦精',
+
+          taste: '蘋果木煙燻包覆焦糖與烤玉米甜香，冰塊融化後展現橙皮油質與溫潤辛香。',
+
+          story: '上桌前於玻璃鐘罩內輕燻，讓煙氣在杯壁停留片刻再緩緩散開。'
+
+        },
+
+        {
+
+          id: 'c-3',
+
+          category: 'cocktail',
+
+          name: 'Espresso Martini',
+
+          en: 'Nocturne Espresso',
+
+          tag: '咖啡調酒 · 絲滑濃郁',
+
+          meta: '基酒：伏特加、深焙義式濃縮、咖啡利口酒',
+
+          taste: '綿密 crema 口感如奶昔般滑順，帶黑巧克力、堅果與微苦咖啡尾韻。',
+
+          story: '適合想在深夜保持清醒、卻又渴望甜點感的客人。'
+
+        },
+
+        {
+
+          id: 'c-4',
+
+          category: 'cocktail',
+
+          name: 'Clarified Milk Punch',
+
+          en: 'Jasmine Milk Punch',
+
+          tag: '澄清系 · 清澈圓潤',
+
+          meta: '基酒：蘭姆酒、茉莉花茶、檸檬、牛奶澄清',
+
+          taste: '酒體晶瑩剔透卻擁有奶香厚度，柑橘酸度柔和，收尾乾淨帶白花香。',
+
+          story: '透過乳蛋白過濾去掉稜角，把熱帶果香與茶韻封存進透明酒液中。'
+
+        },
+
+        {
+
+          id: 'c-5',
+
+          category: 'cocktail',
+
+          name: 'French 75',
+
+          en: 'Salon 75',
+
+          tag: '氣泡柑橘 · 明亮輕盈',
+
+          meta: '基酒：倫敦琴酒、新鮮檸檬汁、香檳氣泡酒',
+
+          taste: '細緻氣泡推升杜松子與檸檬皮香氣，酸甜俐落，喚醒味蕾。',
+
+          story: '一戰時期誕生於巴黎的優雅氣泡經典，適合作為第一杯暖場。'
+
+        },
+
+        {
+
+          id: 'c-6',
+
+          category: 'cocktail',
+
+          name: 'Gimlet',
+
+          en: 'Yuzu Gimlet',
+
+          tag: '清爽草本 · 酸感俐落',
+
+          meta: '基酒：琴酒、自製柚子萊姆糖漿',
+
+          taste: '乾爽琴酒搭配日本柚子清香，酸度明亮、口感乾淨無負擔。',
+
+          story: '簡化到只剩烈酒與柑橘的純粹平衡，考驗基酒與比例的精準度。'
+
+        },
+
+        {
+
+          id: 'c-7',
+
+          category: 'cocktail',
+
+          name: 'Paper Plane',
+
+          en: 'Paper Plane',
+
+          tag: '平衡酸甜 · 草本柑橘',
+
+          meta: '基酒：波本威士忌、阿瑪羅草本酒、Aperol、檸檬',
+
+          taste: '四等份的精準交會，既有血橙與草本苦甜，也有波本的圓潤骨架。',
+
+          story: '現代經典代表作，不論喜歡威士忌或調酒的人都很容易產生共鳴。'
+
+        },
+
+        {
+
+          id: 'c-8',
+
+          category: 'cocktail',
+
+          name: 'Penicillin',
+
+          en: 'Smoky Penicillin',
+
+          tag: '薑辣煙燻 · 暖身療癒',
+
+          meta: '基酒：調和蘇格蘭威士忌、薑汁蜂蜜、檸檬、艾雷島漂浮',
+
+          taste: '鮮薑辛辣與蜂蜜甜潤先登場，最後由泥煤煙燻收尾，層次分明。',
+
+          story: '微涼雨夜裡最受歡迎的一杯，像替喉嚨披上一件羊毛大衣。'
+
+        },
+
+        {
+
+          id: 'c-9',
+
+          category: 'cocktail',
+
+          name: 'Whisky Sour',
+
+          en: 'Silken Sour',
+
+          tag: '綿密酸香 · 經典平衡',
+
+          meta: '基酒：裸麥威士忌、檸檬、糖、蛋白霜',
+
+          taste: '裸麥的辛香撐住明亮果酸，泡沫細緻滑順，尾韻帶淡淡香草。',
+
+          story: '搖盪時間決定質地，是一杯看似簡單卻最誠實的酒吧基本功。'
+
+        },
+
+        {
+
+          id: 'c-10',
+
+          category: 'cocktail',
+
+          name: 'Velvet Vesper',
+
+          en: 'Midnight Vesper',
+
+          tag: '冷冽俐落 · 柑橘草本',
+
+          meta: '基酒：琴酒、伏特加、Lillet Blanc、檸檬皮油',
+
+          taste: '冰涼銳利、酒感偏重，白葡萄酒香草與檸檬皮在舌尖留下清冽線條。',
+
+          story: '專為偏好高酒精度、少糖感與安靜對話的夜晚調配。'
+
+        }
+
+      ],
+
+      redWines: [
+
+        {
+
+          id: 'r-1',
+
+          category: 'red',
+
+          name: 'Château Margaux Style Blend',
+
+          en: 'Bordeaux · France',
+
+          tag: '紅酒 · 優雅結構',
+
+          meta: '產地：法國 波爾多（左岸）｜品種：Cabernet Sauvignon, Merlot',
+
+          taste: '黑醋栗、鉛筆芯與雪松香氣，單寧細緻緊密、酒體中高，尾韻沉穩。'
+
+        },
+
+        {
+
+          id: 'r-2',
+
+          category: 'red',
+
+          name: 'Barolo Serralunga',
+
+          en: 'Piedmont · Italy',
+
+          tag: '紅酒 · 花香與單寧',
+
+          meta: '產地：義大利 皮埃蒙特｜品種：Nebbiolo',
+
+          taste: '乾燥玫瑰、櫻桃、松露與柏油氣息，酸度明亮、單寧具有張力且持久。'
+
+        },
+
+        {
+
+          id: 'r-3',
+
+          category: 'red',
+
+          name: 'Côte de Nuits Village',
+
+          en: 'Burgundy · France',
+
+          tag: '紅酒 · 絲綢輕盈',
+
+          meta: '產地：法國 布根地｜品種：Pinot Noir',
+
+          taste: '覆盆莓、野草莓與森林落葉調性，單寧輕柔如絲，口感透明優雅。'
+
+        },
+
+        {
+
+          id: 'r-4',
+
+          category: 'red',
+
+          name: 'Uco Valley Malbec',
+
+          en: 'Mendoza · Argentina',
+
+          tag: '紅酒 · 濃郁果醬',
+
+          meta: '產地：阿根廷 門多薩｜品種：Malbec',
+
+          taste: '黑李、紫羅蘭與烘烤橡木香草，酒體飽滿、單寧圓潤好入口。'
+
+        }
+
+      ],
+
+      whiteWines: [
+
+        {
+
+          id: 'w-1',
+
+          category: 'white',
+
+          name: 'Chablis Premier Cru',
+
+          en: 'Burgundy · France',
+
+          tag: '白酒 · 礦石酸度',
+
+          meta: '產地：法國 夏布利｜品種：Chardonnay',
+
+          taste: '青蘋果、檸檬與濕潤石灰岩礦物感，酸度俐落純淨、不走厚重奶油路線。'
+
+        },
+
+        {
+
+          id: 'w-2',
+
+          category: 'white',
+
+          name: 'Mosel Kabinett Riesling',
+
+          en: 'Mosel · Germany',
+
+          tag: '白酒 · 清爽微甜',
+
+          meta: '產地：德國 摩澤爾｜品種：Riesling',
+
+          taste: '白桃、青檸與花蜜香氣，低酒精度搭配高酸度，甜美卻不膩口。'
+
+        },
+
+        {
+
+          id: 'w-3',
+
+          category: 'white',
+
+          name: 'Marlborough Reserve',
+
+          en: 'Marlborough · New Zealand',
+
+          tag: '白酒 · 奔放草本',
+
+          meta: '產地：紐西蘭 馬爾堡｜品種：Sauvignon Blanc',
+
+          taste: '百香果、葡萄柚與番茄葉清香，酸度活潑爽脆，非常適合搭炸物。'
+
+        },
+
+        {
+
+          id: 'w-4',
+
+          category: 'white',
+
+          name: 'Etna Bianco Superiore',
+
+          en: 'Sicily · Italy',
+
+          tag: '白酒 · 火山鹹感',
+
+          meta: '產地：義大利 西西里｜品種：Carricante',
+
+          taste: '白花、柑橘皮與火山岩微鹹尾韻，質地緊實、具有獨特餐酒張力。'
+
+        }
+
+      ],
+
+      whiskies: [
+
+        {
+
+          id: 'wh-1',
+
+          category: 'whisky',
+
+          name: 'Glenfiddich / Speyside 18Y',
+
+          en: 'Speyside · Scotland',
+
+          tag: '蘇格蘭 · 雪莉果乾',
+
+          meta: '產地：蘇格蘭 斯佩賽｜風格：單一麥芽（波本與雪莉桶熟成）',
+
+          taste: '烤蘋果、葡萄乾與肉桂香氣，口感滑順圓潤，尾韻帶溫和橡木辛香。'
+
+        },
+
+        {
+
+          id: 'wh-2',
+
+          category: 'whisky',
+
+          name: 'Ardbeg / Islay 10Y',
+
+          en: 'Islay · Scotland',
+
+          tag: '蘇格蘭 · 強烈泥煤',
+
+          meta: '產地：蘇格蘭 艾雷島｜風格：重泥煤單一麥芽',
+
+          taste: '海鹽、營火煙燻、黑胡椒與檸檬皮交錯，尾韻悠長且极具個性。'
+
+        },
+
+        {
+
+          id: 'wh-3',
+
+          category: 'whisky',
+
+          name: 'Highland Park 15Y',
+
+          en: 'Islands · Scotland',
+
+          tag: '蘇格蘭 · 石楠花蜜',
+
+          meta: '產地：蘇格蘭 奧克尼群島｜風格：平衡煙燻單一麥芽',
+
+          taste: '石楠花蜜、太妃糖與輕柔泥煤，酒體平衡，兼具優雅與厚度。'
+
+        },
+
+        {
+
+          id: 'wh-4',
+
+          category: 'whisky',
+
+          name: 'Yamazaki Distiller Reserve Style',
+
+          en: 'Osaka · Japan',
+
+          tag: '日本 · 水楢木香',
+
+          meta: '產地：日本 大阪｜風格：多桶勾兌單一麥芽',
+
+          taste: '白桃、草莓果醬與檀香木氣息，質地細膩，收尾乾淨帶東方木質。'
+
+        },
+
+        {
+
+          id: 'wh-5',
+
+          category: 'whisky',
+
+          name: 'Yoichi Single Malt',
+
+          en: 'Hokkaido · Japan',
+
+          tag: '日本 · 直火煤炭',
+
+          meta: '產地：日本 北海道｜風格：煤炭直火蒸餾單一麥芽',
+
+          taste: '海風鹹韻、烤鳳梨與煙燻堅果，結構紮實，尾韻俐落有勁。'
+
+        },
+
+        {
+
+          id: 'wh-6',
+
+          category: 'whisky',
+
+          name: 'Hibiki Harmony Style',
+
+          en: 'Honshu · Japan',
+
+          tag: '日本 · 花果調和',
+
+          meta: '產地：日本｜風格：調和威士忌',
+
+          taste: '橙花、蜂蜜與柔和木質，層次圓融，純飲或加一塊大冰球都合適。'
+
+        },
+
+        {
+
+          id: 'wh-7',
+
+          category: 'whisky',
+
+          name: 'Maker’s Mark Cask Style',
+
+          en: 'Kentucky · USA',
+
+          tag: '美國 · 小麥波本',
+
+          meta: '產地：美國 肯塔基｜風格：小麥波本威士忌',
+
+          taste: '焦糖布丁、香草莢與烤橡木，少了黑麥辣感，甜潤順口。'
+
+        },
+
+        {
+
+          id: 'wh-8',
+
+          category: 'whisky',
+
+          name: 'WhistlePig Rye Style',
+
+          en: 'Vermont · USA',
+
+          tag: '美國 · 辛香裸麥',
+
+          meta: '產地：美國 佛蒙特｜風格：高比例裸麥威士忌',
+
+          taste: '丁香、黑胡椒、柑橘皮與乾草本，架構銳利、尾韻乾爽。'
+
+        },
+
+        {
+
+          id: 'wh-9',
+
+          category: 'whisky',
+
+          name: 'Redbreast 12Y Pot Still',
+
+          en: 'Cork · Ireland',
+
+          tag: '愛爾蘭 · 單壺蒸餾',
+
+          meta: '產地：愛爾蘭｜風格：Single Pot Still',
+
+          taste: '奶油餅乾、鳳梨、烤榛果與輕微胡椒，口感極度油潤飽滿。'
+
+        },
+
+        {
+
+          id: 'wh-10',
+
+          category: 'whisky',
+
+          name: 'Green Spot Single Pot Still',
+
+          en: 'Midleton · Ireland',
+
+          tag: '愛爾蘭 · 青果清爽',
+
+          meta: '產地：愛爾蘭｜風格：單壺蒸餾威士忌',
+
+          taste: '青蘋果、大麥芽香與淡淡香料，輕盈明亮，適合威士忌新手探索。'
+
+        }
+
+      ],
+
+      bites: [
+
+        {
+
+          id: 'b-1',
+
+          category: 'bite',
+
+          name: '黑松露薯條',
+
+          en: 'Black Truffle Fries',
+
+          tag: '炸物 · 濃郁香氣',
+
+          meta: '口感：外酥內綿、松露油與帕瑪森起司香氣撲鼻',
+
+          taste: '搭配氣泡調酒或 Marlborough 白酒，能迅速切開油脂感。'
+
+        },
+
+        {
+
+          id: 'b-2',
+
+          category: 'bite',
+
+          name: '酥炸花枝圈',
+
+          en: 'Crispy Calamari Rings',
+
+          tag: '炸物 · 海味彈牙',
+
+          meta: '口感：薄粉炸衣酥脆不厚重，花枝Q彈鮮甜',
+
+          taste: '擠上檸檬角或搭白酒、Gimlet，清爽不搶酒香。'
+
+        },
+
+        {
+
+          id: 'b-3',
+
+          category: 'bite',
+
+          name: '帕瑪森雞米花',
+
+          en: 'Parmesan Popcorn Chicken',
+
+          tag: '炸物 · 蒜香多汁',
+
+          meta: '口感：醃漬入味、咬下保有肉汁，撒上起司與黑胡椒',
+
+          taste: '最適合搭配波本威士忌 Highball 或 Penicillin。'
+
+        },
+
+        {
+
+          id: 'b-4',
+
+          category: 'bite',
+
+          name: '莫札瑞拉炸起司條',
+
+          en: 'Herb Mozzarella Sticks',
+
+          tag: '炸物 · 拉絲濃郁',
+
+          meta: '口感：香草麵包粉金黃酥脆，內餡奶香濃郁、牽絲飽滿',
+
+          taste: '佐番茄羅勒沾醬，配紅酒或 Espresso Martini 都很對味。'
+
+        }
+
+      ]
+
+    };
+
+
+
+    const WISH_STORAGE_KEY = 'gioconda_wishboard_v1';
+
+    const DEFAULT_WISHES = [
+
+      {
+
+        id: 'w-demo-1',
+
+        nickname: '深夜旅人',
+
+        category: '調酒',
+
+        item: '焙茶琴酒費茲',
+
+        note: '希望保留一點焙茶焦香，氣泡感夠強，適合當第二杯。',
+
+        likes: 6,
+
+        liked: false,
+
+        isDemo: true,
+
+        createdAt: '今晚 22:15'
+
+      },
+
+      {
+
+        id: 'w-demo-2',
+
+        nickname: 'Mina',
+
+        category: '食物',
+
+        item: '明太子炸薯餅',
+
+        note: '想配白酒或香檳，微辣鹹香會很加分。',
+
+        likes: 9,
+
+        liked: false,
+
+        isDemo: true,
+
+        createdAt: '今晚 22:40'
+
+      },
+
+      {
+
+        id: 'w-demo-3',
+
+        nickname: 'Arthur',
+
+        category: '其他',
+
+        item: '黑膠爵士播放清單',
+
+        note: '希望深夜十一點後可以多一點 Bill Evans 與薩克斯風。',
+
+        likes: 4,
+
+        liked: false,
+
+        isDemo: true,
+
+        createdAt: '今晚 23:05'
+
+      }
+
+    ];
+
+
+
+    // ==================== 狀態管理 ====================
+
+    let activeCategory = 'all';
+
+    let searchQuery = '';
+
+    let activeWishFilter = '全部';
+
+    let currentModalItem = null;
+
+
+
+    function loadWishes() {
+
+      try {
+
+        const raw = localStorage.getItem(WISH_STORAGE_KEY);
+
+        if (!raw) {
+
+          localStorage.setItem(WISH_STORAGE_KEY, JSON.stringify(DEFAULT_WISHES));
+
+          return [...DEFAULT_WISHES];
+
+        }
+
+        const parsed = JSON.parse(raw);
+
+        return Array.isArray(parsed) ? parsed : [...DEFAULT_WISHES];
+
+      } catch (err) {
+
+        return [...DEFAULT_WISHES];
+
+      }
+
+    }
+
+
+
+    function saveWishes(list) {
+
+      try {
+
+        localStorage.setItem(WISH_STORAGE_KEY, JSON.stringify(list));
+
+      } catch (err) {
+
+        // 忽略儲存空間受限錯誤
+
+      }
+
+    }
+
+
+
+    let wishes = loadWishes();
+
+
+
+    // ==================== 卡片渲染 ====================
+
+    function escapeHtml(str = '') {
+
+      return String(str)
+
+        .replace(/&/g, '&amp;')
+
+        .replace(/</g, '&lt;')
+
+        .replace(/>/g, '&gt;')
+
+        .replace(/"/g, '&quot;')
+
+        .replace(/'/g, '&#039;');
+
+    }
+
+
+
+    function createCardHtml(item) {
+
+      return `
+
+        <article
+
+          tabindex="0"
+
+          data-id="${escapeHtml(item.id)}"
+
+          class="menu-card rounded-2xl p-5 sm:p-6 cursor-pointer focus:outline-none focus:border-champagne flex flex-col justify-between gap-4"
+
+        >
+
+          <div>
+
+            <div class="flex items-start justify-between gap-3">
+
+              <div>
+
+                <h4 class="font-serif text-xl sm:text-2xl text-silver leading-snug">${escapeHtml(item.name)}</h4>
+
+                <p class="text-xs text-muted mt-0.5">${escapeHtml(item.en)}</p>
+
+              </div>
+
+              <span class="shrink-0 rounded-full border border-champagne/30 bg-champagne/10 px-2.5 py-0.5 text-[11px] text-champagne">
+
+                ${escapeHtml(item.tag)}
+
+              </span>
+
+            </div>
+
+            <p class="text-xs text-champagne/80 mt-3">${escapeHtml(item.meta)}</p>
+
+            <p class="text-sm text-silver/85 mt-2.5 leading-relaxed">${escapeHtml(item.taste)}</p>
+
+          </div>
+
+          <div class="flex items-center justify-between pt-3 border-t hairline text-xs text-muted">
+
+            <span>查看詳情</span>
+
+            <span class="text-champagne">→</span>
+
+          </div>
+
+        </article>
+
+      `;
+
+    }
+
+
+
+    function matchesSearch(item, q) {
+
+      if (!q) return true;
+
+      const hay = `${item.name} ${item.en} ${item.tag} ${item.meta} ${item.taste} ${item.story || ''}`.toLowerCase();
+
+      return hay.includes(q.toLowerCase());
+
+    }
+
+
+
+    function renderMenu() {
+
+      const q = searchQuery.trim();
+
+      const lists = {
+
+        cocktails: MENU_DATA.cocktails.filter(i => matchesSearch(i, q)),
+
+        redWines: MENU_DATA.redWines.filter(i => matchesSearch(i, q)),
+
+        whiteWines: MENU_DATA.whiteWines.filter(i => matchesSearch(i, q)),
+
+        whiskies: MENU_DATA.whiskies.filter(i => matchesSearch(i, q)),
+
+        bites: MENU_DATA.bites.filter(i => matchesSearch(i, q)),
+
+      };
+
+
+
+      document.getElementById('cocktails-grid').innerHTML =
+
+        lists.cocktails.map(createCardHtml).join('') || '<p class="text-sm text-muted col-span-full py-4">沒有符合條件的調酒。</p>';
+
+      document.getElementById('red-wines-grid').innerHTML =
+
+        lists.redWines.map(createCardHtml).join('') || '<p class="text-sm text-muted col-span-full py-4">沒有符合條件的紅酒。</p>';
+
+      document.getElementById('white-wines-grid').innerHTML =
+
+        lists.whiteWines.map(createCardHtml).join('') || '<p class="text-sm text-muted col-span-full py-4">沒有符合條件的白酒。</p>';
+
+      document.getElementById('whisky-grid').innerHTML =
+
+        lists.whiskies.map(createCardHtml).join('') || '<p class="text-sm text-muted col-span-full py-4">沒有符合條件的威士忌。</p>';
+
+      document.getElementById('bites-grid').innerHTML =
+
+        lists.bites.map(createCardHtml).join('') || '<p class="text-sm text-muted col-span-full py-4">沒有符合條件的炸物小點。</p>';
+
+
+
+      // 分區顯示控制
+
+      const showCocktails = activeCategory === 'all' || activeCategory === 'cocktail';
+
+      const showRed = activeCategory === 'all' || activeCategory === 'red';
+
+      const showWhite = activeCategory === 'all' || activeCategory === 'white';
+
+      const showWhisky = activeCategory === 'all' || activeCategory === 'whisky';
+
+      const showBites = activeCategory === 'all' || activeCategory === 'bite';
+
+
+
+      document.getElementById('cocktails').classList.toggle('hidden', !showCocktails);
+
+      document.getElementById('wines').classList.toggle('hidden', !showRed && !showWhite);
+
+      document.getElementById('red-wine-block').classList.toggle('hidden', !showRed);
+
+      document.getElementById('white-wine-block').classList.toggle('hidden', !showWhite);
+
+      document.getElementById('whisky').classList.toggle('hidden', !showWhisky);
+
+      document.getElementById('bites').classList.toggle('hidden', !showBites);
+
+
+
+      // 篩選狀態列
+
+      const statusEl = document.getElementById('filter-status');
+
+      const statusText = document.getElementById('filter-status-text');
+
+      const totalMatched =
+
+        (showCocktails ? lists.cocktails.length : 0) +
+
+        (showRed ? lists.redWines.length : 0) +
+
+        (showWhite ? lists.whiteWines.length : 0) +
+
+        (showWhisky ? lists.whiskies.length : 0) +
+
+        (showBites ? lists.bites.length : 0);
+
+
+
+      if (activeCategory !== 'all' || q) {
+
+        statusEl.classList.remove('hidden');
+
+        statusText.textContent = `目前顯示 ${totalMatched} 項結果${q ? `（關鍵字：「${q}」）` : ''}`;
+
+      } else {
+
+        statusEl.classList.add('hidden');
+
+      }
+
+
+
+      document.getElementById('clear-search').classList.toggle('hidden', !q);
+
+    }
+
+
+
+    function findMenuItemById(id) {
+
+      const all = [
+
+        ...MENU_DATA.cocktails,
+
+        ...MENU_DATA.redWines,
+
+        ...MENU_DATA.whiteWines,
+
+        ...MENU_DATA.whiskies,
+
+        ...MENU_DATA.bites,
+
+      ];
+
+      return all.find(i => i.id === id) || null;
+
+    }
+
+
+
+    // ==================== 詳情 Modal ====================
+
+    const modal = document.getElementById('detail-modal');
+
+    function openModal(item) {
+
+      if (!item) return;
+
+      currentModalItem = item;
+
+      document.getElementById('modal-kicker').textContent = item.tag;
+
+      document.getElementById('modal-title').textContent = item.name;
+
+      document.getElementById('modal-subtitle').textContent = `${item.en} · ${item.meta}`;
+
+      document.getElementById('modal-body').innerHTML = `
+
+        <p><strong class="text-champagne font-medium">口感與風味：</strong>${escapeHtml(item.taste)}</p>
+
+        ${item.story ? `<p><strong class="text-champagne font-medium">酒單故事：</strong>${escapeHtml(item.story)}</p>` : ''}
+
+      `;
+
+      modal.classList.remove('hidden');
+
+      modal.classList.add('flex');
+
+    }
+
+
+
+    function closeModal() {
+
+      modal.classList.add('hidden');
+
+      modal.classList.remove('flex');
+
+      currentModalItem = null;
+
+    }
+
+
+
+    document.querySelector('main').addEventListener('click', (e) => {
+
+      const card = e.target.closest('.menu-card');
+
+      if (!card) return;
+
+      openModal(findMenuItemById(card.dataset.id));
+
+    });
+
+
+
+    document.querySelector('main').addEventListener('keydown', (e) => {
+
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+
+      const card = e.target.closest('.menu-card');
+
+      if (!card) return;
+
+      e.preventDefault();
+
+      openModal(findMenuItemById(card.dataset.id));
+
+    });
+
+
+
+    document.getElementById('close-modal').addEventListener('click', closeModal);
+
+    document.getElementById('modal-done-btn').addEventListener('click', closeModal);
+
+    modal.addEventListener('click', (e) => {
+
+      if (e.target === modal) closeModal();
+
+    });
+
+
+
+    document.getElementById('modal-wish-btn').addEventListener('click', () => {
+
+      if (!currentModalItem) return;
+
+      const itemName = currentModalItem.name;
+
+      const cat = currentModalItem.category === 'bite' ? '食物' : '調酒';
+
+      closeModal();
+
+      document.getElementById('wish-category').value = cat;
+
+      document.getElementById('wish-item').value = `${itemName}（風味延伸版）`;
+
+      document.getElementById('wishboard').scrollIntoView({ behavior: 'smooth' });
+
+      document.getElementById('wish-nickname').focus();
+
+    });
+
+
+
+    // ==================== 篩選與搜尋事件 ====================
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+
+      btn.addEventListener('click', () => {
+
+        activeCategory = btn.dataset.filter;
+
+        document.querySelectorAll('.filter-btn').forEach(b => {
+
+          const isActive = b === btn;
+
+          b.classList.toggle('border-champagne', isActive);
+
+          b.classList.toggle('bg-champagne', isActive);
+
+          b.classList.toggle('text-obsidian', isActive);
+
+          b.classList.toggle('font-medium', isActive);
+
+          b.classList.toggle('hairline', !isActive);
+
+          b.classList.toggle('text-silver', !isActive);
+
+        });
+
+        renderMenu();
+
+      });
+
+    });
+
+
+
+    const searchInput = document.getElementById('menu-search');
+
+    searchInput.addEventListener('input', (e) => {
+
+      searchQuery = e.target.value;
+
+      renderMenu();
+
+    });
+
+
+
+    document.getElementById('clear-search').addEventListener('click', () => {
+
+      searchQuery = '';
+
+      searchInput.value = '';
+
+      renderMenu();
+
+    });
+
+
+
+    document.getElementById('reset-filters').addEventListener('click', () => {
+
+      searchQuery = '';
+
+      searchInput.value = '';
+
+      document.querySelector('.filter-btn[data-filter="all"]').click();
+
+    });
+
+
+
+    // ==================== 許願留言板 ====================
+
+    function renderWishes() {
+
+      const filtered = activeWishFilter === '全部'
+
+        ? wishes
+
+        : wishes.filter(w => w.category === activeWishFilter);
+
+
+
+      document.getElementById('wish-count').textContent = `共 ${filtered.length} 則許願`;
+
+      const listEl = document.getElementById('wish-list');
+
+
+
+      if (!filtered.length) {
+
+        listEl.innerHTML = '<div class="rounded-xl border hairline bg-obsidian/60 p-6 text-center text-sm text-muted">這個分類目前還沒有許願，歡迎成為第一位。</div>';
+
+        return;
+
+      }
+
+
+
+      listEl.innerHTML = filtered.map(w => `
+
+        <div class="rounded-xl border hairline bg-obsidian/80 p-4 space-y-2.5">
+
+          <div class="flex flex-wrap items-center justify-between gap-2">
+
+            <div class="flex items-center gap-2">
+
+              <span class="font-medium text-sm text-silver">${escapeHtml(w.nickname)}</span>
+
+              <span class="rounded-full border border-champagne/30 bg-champagne/10 px-2 py-0.5 text-[11px] text-champagne">${escapeHtml(w.category)}</span>
+
+              ${w.isDemo ? '<span class="text-[10px] text-muted">範例</span>' : ''}
+
+            </div>
+
+            <span class="text-[11px] text-muted">${escapeHtml(w.createdAt)}</span>
+
+          </div>
+
+          <div class="font-serif text-xl text-champagne">${escapeHtml(w.item)}</div>
+
+          ${w.note ? `<p class="text-xs sm:text-sm text-silver/80 leading-relaxed">${escapeHtml(w.note)}</p>` : ''}
+
+          <div class="flex items-center justify-between pt-2 border-t hairline text-xs">
+
+            <button type="button" data-like-id="${escapeHtml(w.id)}" class="wish-like-btn inline-flex items-center gap-1.5 rounded-lg border ${w.liked ? 'border-champagne bg-champagne/15 text-champagne' : 'border-white/10 text-muted hover:text-silver'} px-2.5 py-1 transition-colors">
+
+              <span>♥</span>
+
+              <span>${w.likes}</span>
+
+            </button>
+
+            <button type="button" data-delete-id="${escapeHtml(w.id)}" class="wish-delete-btn text-muted hover:text-rose-300 transition-colors">
+
+              刪除
+
+            </button>
+
+          </div>
+
+        </div>
+
+      `).join('');
+
+    }
+
+
+
+    document.getElementById('wish-form').addEventListener('submit', (e) => {
+
+      e.preventDefault();
+
+      const nickname = document.getElementById('wish-nickname').value.trim();
+
+      const category = document.getElementById('wish-category').value;
+
+      const item = document.getElementById('wish-item').value.trim();
+
+      const note = document.getElementById('wish-note').value.trim();
+
+
+
+      if (!nickname || !item) return;
+
+
+
+      const now = new Date();
+
+      const timeStr = `${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`;
+
+
+
+      wishes.unshift({
+
+        id: `w-${Date.now()}`,
+
+        nickname,
+
+        category,
+
+        item,
+
+        note,
+
+        likes: 1,
+
+        liked: true,
+
+        isDemo: false,
+
+        createdAt: `剛剛 ${timeStr}`,
+
+      });
+
+
+
+      saveWishes(wishes);
+
+      renderWishes();
+
+
+
+      document.getElementById('wish-item').value = '';
+
+      document.getElementById('wish-note').value = '';
+
+
+
+      const fb = document.getElementById('wish-feedback');
+
+      fb.textContent = `已收到「${item}」的許願，並加入留言牆。`;
+
+      fb.classList.remove('hidden');
+
+      setTimeout(() => fb.classList.add('hidden'), 3200);
+
+    });
+
+
+
+    document.getElementById('wish-list').addEventListener('click', (e) => {
+
+      const likeBtn = e.target.closest('.wish-like-btn');
+
+      if (likeBtn) {
+
+        const target = wishes.find(w => w.id === likeBtn.dataset.likeId);
+
+        if (!target) return;
+
+        target.liked = !target.liked;
+
+        target.likes += target.liked ? 1 : -1;
+
+        saveWishes(wishes);
+
+        renderWishes();
+
+        return;
+
+      }
+
+
+
+      const delBtn = e.target.closest('.wish-delete-btn');
+
+      if (delBtn) {
+
+        wishes = wishes.filter(w => w.id !== delBtn.dataset.deleteId);
+
+        saveWishes(wishes);
+
+        renderWishes();
+
+      }
+
+    });
+
+
+
+    document.querySelectorAll('.wish-filter-btn').forEach(btn => {
+
+      btn.addEventListener('click', () => {
+
+        activeWishFilter = btn.dataset.wishFilter;
+
+        document.querySelectorAll('.wish-filter-btn').forEach(b => {
+
+          const active = b === btn;
+
+          b.classList.toggle('border-champagne', active);
+
+          b.classList.toggle('bg-champagne', active);
+
+          b.classList.toggle('text-obsidian', active);
+
+          b.classList.toggle('font-medium', active);
+
+          b.classList.toggle('hairline', !active);
+
+          b.classList.toggle('text-muted', !active);
+
+        });
+
+        renderWishes();
+
+      });
+
+    });
+
+
+
+    document.getElementById('reset-demo-wishes').addEventListener('click', () => {
+
+      wishes = [...DEFAULT_WISHES];
+
+      saveWishes(wishes);
+
+      renderWishes();
+
+      const fb = document.getElementById('wish-feedback');
+
+      fb.textContent = '已重設為預設範例留言。';
+
+      fb.classList.remove('hidden');
+
+      setTimeout(() => fb.classList.add('hidden'), 2400);
+
+    });
+
+
+
+    // ==================== 導覽、進度條與回到頂部 ====================
+
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+
+    });
+
+
+
+    const progressBar = document.getElementById('scroll-progress');
+
+    const backToTop = document.getElementById('back-to-top');
+
+    window.addEventListener('scroll', () => {
+
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+
+      progressBar.style.width = `${pct}%`;
+
+      backToTop.classList.toggle('hidden', window.scrollY < 420);
+
+    }, { passive: true });
+
+
+
+    backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+
+
+    // 初始化
+
+    renderMenu();
+
+    renderWishes();
+
+  </script>
+
+</body>
+
+</html><!DOCTYPE html>
+
+<html lang="zh-Hant" class="scroll-smooth">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>GIOCONDA — Nocturnal Cocktail & Whisky Salon</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=Noto+Serif+TC:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+
+    tailwind.config = {
+
+      theme: {
+
+        extend: {
+
+          colors: {
+
+            obsidian: '#0B0B0D',
+
+            charcoal: '#121216',
+
+            panel: '#16161B',
+
+            silver: '#D4D4D8',
+
+            muted: '#8E8E98',
+
+            champagne: '#C8B288',
+
+            champagneDim: 'rgba(200, 178, 136, 0.28)',
+
+          },
+
+          fontFamily: {
+
+            serif: ['"Cormorant Garamond"', '"Noto Serif TC"', 'serif'],
+
+            sans: ['"Inter"', '"Noto Serif TC"', 'sans-serif'],
+
+          },
+
+        },
+
+      },
+
+    };
+
+  </script>
+
+  <style>
+
+    :root {
+
+      color-scheme: dark;
+
+    }
+
+    body {
+
+      background-color: #0B0B0D;
+
+      color: #D4D4D8;
+
+      font-family: "Inter", "Noto Serif TC", sans-serif;
+
+      overflow-x: hidden;
+
+    }
+
+    /* 微妙的藝廊噪點與香檳金光暈 */
+
+    .gallery-bg {
+
+      background-image:
+
+        radial-gradient(circle at 50% 0%, rgba(200, 178, 136, 0.08), transparent 55%),
+
+        radial-gradient(circle at 85% 35%, rgba(255, 255, 255, 0.025), transparent 45%);
+
+    }
+
+    .menu-card {
+
+      background: linear-gradient(180deg, rgba(22, 22, 27, 0.92) 0%, rgba(15, 15, 19, 0.96) 100%);
+
+      border: 1px solid rgba(212, 212, 216, 0.11);
+
+      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+
+    }
+
+    .menu-card:hover {
+
+      transform: translateY(-3px);
+
+      border-color: rgba(200, 178, 136, 0.45);
+
+      box-shadow: 0 18px 36px -18px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(200, 178, 136, 0.12);
+
+    }
+
+    .hairline {
+
+      border-color: rgba(212, 212, 216, 0.12);
+
+    }
+
+    .champagne-line {
+
+      background: linear-gradient(90deg, transparent, rgba(200, 178, 136, 0.55), transparent);
+
+    }
+
+    /* 自訂捲軸 */
+
+    ::-webkit-scrollbar {
+
+      width: 8px;
+
+      height: 8px;
+
+    }
+
+    ::-webkit-scrollbar-track {
+
+      background: #0B0B0D;
+
+    }
+
+    ::-webkit-scrollbar-thumb {
+
+      background: #27272F;
+
+      border-radius: 9999px;
+
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+
+      background: #C8B288;
+
+    }
+
+  </style>
+
+</head>
+
+<body class="gallery-bg min-h-screen antialiased selection:bg-champagne/30 selection:text-white">
+
+
+
+  <!-- 頂部閱讀進度條 -->
+
+  <div class="fixed top-0 left-0 right-0 z-50 h-[2px] bg-white/5">
+
+    <div id="scroll-progress" class="h-full w-0 bg-champagne transition-[width] duration-150"></div>
+
+  </div>
+
+
+
+  <!-- 導覽列 -->
+
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-obsidian/80 border-b hairline">
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+
+      <a href="#hero" class="flex items-baseline gap-2.5 group shrink-0">
+
+        <span class="font-serif text-xl sm:text-2xl tracking-[0.26em] text-silver group-hover:text-champagne transition-colors">
+
+          GIOCONDA
+
+        </span>
+
+        <span class="hidden md:inline text-[11px] uppercase tracking-[0.22em] text-muted">Salon</span>
+
+      </a>
+
+
+
+      <nav aria-label="主要導覽" class="hidden lg:flex items-center gap-7 text-xs tracking-[0.18em] uppercase text-muted">
+
+        <a href="#cocktails" class="hover:text-champagne transition-colors">調酒</a>
+
+        <a href="#wines" class="hover:text-champagne transition-colors">紅白酒</a>
+
+        <a href="#whisky" class="hover:text-champagne transition-colors">威士忌</a>
+
+        <a href="#bites" class="hover:text-champagne transition-colors">炸物小點</a>
+
+        <a href="#wishboard" class="hover:text-champagne transition-colors">許願留言板</a>
+
+      </nav>
+
+
+
+      <div class="flex items-center gap-2">
+
+        <a href="#wishboard" class="rounded-full border border-champagne/40 px-3.5 py-1.5 text-xs tracking-[0.14em] text-champagne hover:bg-champagne hover:text-obsidian transition-colors">
+
+          我要許願
+
+        </a>
+
+        <button id="mobile-menu-btn" type="button" aria-label="開啟選單" class="lg:hidden rounded-lg border hairline p-2 text-silver hover:border-champagne/50">
+
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+
+          </svg>
+
+        </button>
+
+      </div>
+
+    </div>
+
+
+
+    <!-- 手機版導覽 -->
+
+    <div id="mobile-menu" class="hidden lg:hidden border-t hairline bg-obsidian/95 px-4 py-3">
+
+      <div class="flex flex-wrap gap-2 text-xs">
+
+        <a href="#cocktails" class="mobile-nav-link rounded-full border hairline px-3 py-1.5 text-silver hover:border-champagne/50">調酒</a>
+
+        <a href="#wines" class="mobile-nav-link rounded-full border hairline px-3 py-1.5 text-silver hover:border-champagne/50">紅白酒</a>
+
+        <a href="#whisky" class="mobile-nav-link rounded-full border hairline px-3 py-1.5 text-silver hover:border-champagne/50">威士忌</a>
+
+        <a href="#bites" class="mobile-nav-link rounded-full border hairline px-3 py-1.5 text-silver hover:border-champagne/50">炸物小點</a>
+
+        <a href="#wishboard" class="mobile-nav-link rounded-full border hairline px-3 py-1.5 text-silver hover:border-champagne/50">許願留言板</a>
+
+      </div>
+
+    </div>
+
+  </header>
+
+
+
+  <!-- Hero 主視覺 -->
+
+  <section id="hero" class="relative pt-20 pb-16 sm:pt-28 sm:pb-24 px-4 sm:px-6 border-b hairline">
+
+    <div class="max-w-4xl mx-auto text-center">
+
+      <p class="text-[11px] sm:text-xs uppercase tracking-[0.38em] text-champagne/90 mb-5">
+
+        Nocturnal Cocktail &amp; Whisky Salon
+
+      </p>
+
+      <h1 class="font-serif text-5xl sm:text-7xl md:text-8xl font-normal tracking-[0.22em] text-silver pl-[0.22em]">
+
+        GIOCONDA
+
+      </h1>
+
+      <div class="champagne-line h-px w-44 sm:w-64 mx-auto my-7"></div>
+
+      <p class="max-w-2xl mx-auto text-sm sm:text-base leading-relaxed text-muted font-light">
+
+        在靜謐的深色光影裡，為每一杯烈酒、每一款風土與每一口酥脆留白。
+
+        探索我們的深夜酒單，或於下方留下你想在下一季遇見的風味許願。
+
+      </p>
+
+
+
+      <!-- 快速統計 -->
+
+      <div class="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-2xl mx-auto text-left">
+
+        <div class="rounded-xl border hairline bg-panel/70 px-4 py-3">
+
+          <div class="font-serif text-2xl text-champagne">10</div>
+
+          <div class="text-xs text-muted mt-0.5">Signatures &amp; Classics</div>
+
+        </div>
+
+        <div class="rounded-xl border hairline bg-panel/70 px-4 py-3">
+
+          <div class="font-serif text-2xl text-champagne">4 + 4</div>
+
+          <div class="text-xs text-muted mt-0.5">Red &amp; White Wines</div>
+
+        </div>
+
+        <div class="rounded-xl border hairline bg-panel/70 px-4 py-3">
+
+          <div class="font-serif text-2xl text-champagne">10</div>
+
+          <div class="text-xs text-muted mt-0.5">Global Whiskies</div>
+
+        </div>
+
+        <div class="rounded-xl border hairline bg-panel/70 px-4 py-3">
+
+          <div class="font-serif text-2xl text-champagne">4</div>
+
+          <div class="text-xs text-muted mt-0.5">Crispy Night Bites</div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- 全站搜尋與分類篩選列 -->
+
+  <section class="sticky top-16 z-30 backdrop-blur-md bg-obsidian/85 border-b hairline">
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+
+      <div id="category-filters" class="flex items-center gap-2 overflow-x-auto pb-1 md:pb-0">
+
+        <button data-filter="all" class="filter-btn active rounded-full px-3.5 py-1.5 text-xs tracking-wider border border-champagne bg-champagne text-obsidian font-medium shrink-0 transition-colors">
+
+          全部酒單
+
+        </button>
+
+        <button data-filter="cocktail" class="filter-btn rounded-full px-3.5 py-1.5 text-xs tracking-wider border hairline text-silver hover:border-champagne/50 shrink-0 transition-colors">
+
+          調酒 (10)
+
+        </button>
+
+        <button data-filter="red" class="filter-btn rounded-full px-3.5 py-1.5 text-xs tracking-wider border hairline text-silver hover:border-champagne/50 shrink-0 transition-colors">
+
+          紅酒 (4)
+
+        </button>
+
+        <button data-filter="white" class="filter-btn rounded-full px-3.5 py-1.5 text-xs tracking-wider border hairline text-silver hover:border-champagne/50 shrink-0 transition-colors">
+
+          白酒 (4)
+
+        </button>
+
+        <button data-filter="whisky" class="filter-btn rounded-full px-3.5 py-1.5 text-xs tracking-wider border hairline text-silver hover:border-champagne/50 shrink-0 transition-colors">
+
+          威士忌 (10)
+
+        </button>
+
+        <button data-filter="bite" class="filter-btn rounded-full px-3.5 py-1.5 text-xs tracking-wider border hairline text-silver hover:border-champagne/50 shrink-0 transition-colors">
+
+          炸物小點 (4)
+
+        </button>
+
+      </div>
+
+
+
+      <div class="relative w-full md:w-72 shrink-0">
+
+        <input
+
+          id="menu-search"
+
+          type="search"
+
+          placeholder="搜尋酒款、產地、口感或炸物..."
+
+          class="w-full rounded-full bg-panel border hairline pl-9 pr-8 py-1.5 text-xs sm:text-sm text-silver placeholder:text-muted focus:outline-none focus:border-champagne/70"
+
+        />
+
+        <svg class="w-4 h-4 text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+
+        </svg>
+
+        <button id="clear-search" type="button" title="清除搜尋" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-muted hover:text-silver">
+
+          ✕
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- 主內容：酒單與炸物 -->
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-16 space-y-20">
+
+
+
+    <!-- 搜尋結果提示（僅在搜尋或篩選時顯示） -->
+
+    <div id="filter-status" class="hidden flex items-center justify-between rounded-xl border hairline bg-panel/60 px-4 py-3 text-xs sm:text-sm text-muted">
+
+      <span id="filter-status-text"></span>
+
+      <button id="reset-filters" type="button" class="text-champagne hover:underline ml-4 shrink-0">重設篩選</button>
+
+    </div>
+
+
+
+    <!-- 1. 調酒 -->
+
+    <section id="cocktails" data-section="cocktail" class="menu-section scroll-mt-32">
+
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-8 pb-4 border-b hairline">
+
+        <div>
+
+          <p class="text-[11px] uppercase tracking-[0.28em] text-champagne">01 / Cocktails</p>
+
+          <h2 class="font-serif text-3xl sm:text-4xl text-silver mt-1">調酒精選</h2>
+
+        </div>
+
+        <p class="text-xs text-muted">點擊任一酒款卡片，查看風味結構與調製故事</p>
+
+      </div>
+
+      <div id="cocktails-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+
+    </section>
+
+
+
+    <!-- 2. 紅白酒 -->
+
+    <section id="wines" data-section="wine" class="menu-section scroll-mt-32 space-y-12">
+
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b hairline">
+
+        <div>
+
+          <p class="text-[11px] uppercase tracking-[0.28em] text-champagne">02 / Cellar Selection</p>
+
+          <h2 class="font-serif text-3xl sm:text-4xl text-silver mt-1">紅酒與白酒</h2>
+
+        </div>
+
+        <p class="text-xs text-muted">各精選 4 款，標示產地、品種與口感輪廓</p>
+
+      </div>
+
+
+
+      <div id="red-wine-block" data-section="red" class="menu-section">
+
+        <h3 class="font-serif text-2xl text-silver mb-5 flex items-center gap-3">
+
+          <span class="w-2 h-2 rounded-full bg-champagne/80"></span>
+
+          紅酒 Red Wines
+
+        </h3>
+
+        <div id="red-wines-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+
+      </div>
+
+
+
+      <div id="white-wine-block" data-section="white" class="menu-section">
+
+        <h3 class="font-serif text-2xl text-silver mb-5 flex items-center gap-3">
+
+          <span class="w-2 h-2 rounded-full bg-silver/60"></span>
+
+          白酒 White Wines
+
+        </h3>
+
+        <div id="white-wines-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- 3. 威士忌 -->
+
+    <section id="whisky" data-section="whisky" class="menu-section scroll-mt-32">
+
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-8 pb-4 border-b hairline">
+
+        <div>
+
+          <p class="text-[11px] uppercase tracking-[0.28em] text-champagne">03 / Whisky Cabinet</p>
+
+          <h2 class="font-serif text-3xl sm:text-4xl text-silver mt-1">威士忌收藏</h2>
+
+        </div>
+
+        <p class="text-xs text-muted">涵蓋蘇格蘭、日本、美國與愛爾蘭產區</p>
+
+      </div>
+
+      <div id="whisky-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+
+    </section>
+
+
+
+    <!-- 4. 炸物小點 -->
+
+    <section id="bites" data-section="bite" class="menu-section scroll-mt-32">
+
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-8 pb-4 border-b hairline">
+
+        <div>
+
+          <p class="text-[11px] uppercase tracking-[0.28em] text-champagne">04 / Crispy Bites</p>
+
+          <h2 class="font-serif text-3xl sm:text-4xl text-silver mt-1">炸物小點</h2>
+
+        </div>
+
+        <p class="text-xs text-muted">現炸酥脆、份量俐落，專為佐酒而生</p>
+
+      </div>
+
+      <div id="bites-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+
+    </section>
+
+
+
+    <!-- 5. 互動許願留言板 -->
+
+    <section id="wishboard" class="scroll-mt-24 pt-6">
+
+      <div class="rounded-2xl border border-champagne/25 bg-panel/85 p-6 sm:p-10 shadow-2xl">
+
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 border-b hairline">
+
+          <div>
+
+            <p class="text-[11px] uppercase tracking-[0.28em] text-champagne">05 / Guest Wishboard</p>
+
+            <h2 class="font-serif text-3xl sm:text-4xl text-silver mt-1">許願留言板</h2>
+
+            <p class="text-xs sm:text-sm text-muted mt-2 max-w-xl">
+
+              今晚想喝哪一杯沒寫在酒單上的調酒？或是想配什麼炸物？留下你的許願，內容會保存在你的瀏覽器本機（localStorage）。
+
+            </p>
+
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+
+            <button id="reset-demo-wishes" type="button" class="rounded-lg border hairline px-3 py-1.5 text-xs text-muted hover:text-silver hover:border-champagne/50 transition-colors">
+
+              重設範例留言
+
+            </button>
+
+          </div>
+
+        </div>
+
+
+
+        <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+          <!-- 表單 -->
+
+          <form id="wish-form" class="lg:col-span-5 space-y-4">
+
+            <div>
+
+              <label for="wish-nickname" class="block text-xs uppercase tracking-wider text-muted mb-1.5">暱稱 *</label>
+
+              <input id="wish-nickname" type="text" required maxlength="24" placeholder="例如：深夜旅人 / Clara"
+
+                class="w-full rounded-xl bg-obsidian border hairline px-3.5 py-2.5 text-sm text-silver placeholder:text-muted/60 focus:outline-none focus:border-champagne" />
+
+            </div>
+
+
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+
+              <div>
+
+                <label for="wish-category" class="block text-xs uppercase tracking-wider text-muted mb-1.5">許願類別</label>
+
+                <select id="wish-category" class="w-full rounded-xl bg-obsidian border hairline px-3.5 py-2.5 text-sm text-silver focus:outline-none focus:border-champagne">
+
+                  <option value="調酒">調酒</option>
+
+                  <option value="食物">食物</option>
+
+                  <option value="其他">其他</option>
+
+                </select>
+
+              </div>
+
+              <div>
+
+                <label for="wish-item" class="block text-xs uppercase tracking-wider text-muted mb-1.5">想許願的品項 *</label>
+
+                <input id="wish-item" type="text" required maxlength="50" placeholder="例如：桂花烏龍琴酒通寧"
+
+                  class="w-full rounded-xl bg-obsidian border hairline px-3.5 py-2.5 text-sm text-silver placeholder:text-muted/60 focus:outline-none focus:border-champagne" />
+
+              </div>
+
+            </div>
+
+
+
+            <div>
+
+              <label for="wish-note" class="block text-xs uppercase tracking-wider text-muted mb-1.5">口感偏好或備註</label>
+
+              <textarea id="wish-note" rows="3" maxlength="180" placeholder="例如：希望酸度高一點、不要太甜，或想配松露薯條..."
+
+                class="w-full rounded-xl bg-obsidian border hairline px-3.5 py-2.5 text-sm text-silver placeholder:text-muted/60 focus:outline-none focus:border-champagne resize-none"></textarea>
+
+            </div>
+
+
+
+            <div id="wish-feedback" class="hidden rounded-lg border border-champagne/40 bg-champagne/10 px-3.5 py-2 text-xs text-champagne"></div>
+
+
+
+            <button type="submit" class="w-full rounded-xl bg-champagne text-obsidian font-medium py-2.5 text-sm tracking-wider hover:bg-champagne/90 transition-colors">
+
+              送出許願
+
+            </button>
+
+          </form>
+
+
+
+          <!-- 留言牆 -->
+
+          <div class="lg:col-span-7 space-y-4">
+
+            <div class="flex flex-wrap items-center justify-between gap-2">
+
+              <div id="wish-filters" class="flex flex-wrap items-center gap-1.5">
+
+                <button type="button" data-wish-filter="全部" class="wish-filter-btn rounded-full px-3 py-1 text-xs border border-champagne bg-champagne text-obsidian font-medium">全部</button>
+
+                <button type="button" data-wish-filter="調酒" class="wish-filter-btn rounded-full px-3 py-1 text-xs border hairline text-muted hover:text-silver">調酒</button>
+
+                <button type="button" data-wish-filter="食物" class="wish-filter-btn rounded-full px-3 py-1 text-xs border hairline text-muted hover:text-silver">食物</button>
+
+                <button type="button" data-wish-filter="其他" class="wish-filter-btn rounded-full px-3 py-1 text-xs border hairline text-muted hover:text-silver">其他</button>
+
+              </div>
+
+              <span id="wish-count" class="text-xs text-muted"></span>
+
+            </div>
+
+
+
+            <div id="wish-list" class="space-y-3 max-h-[520px] overflow-y-auto pr-1"></div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+
+  <!-- 頁尾 -->
+
+  <footer class="border-t hairline mt-16 py-10 px-4 sm:px-6 text-center text-xs text-muted">
+
+    <div class="max-w-4xl mx-auto space-y-2">
+
+      <div class="font-serif text-lg tracking-[0.28em] text-silver">GIOCONDA</div>
+
+      <p>理性飲酒 · 未滿十八歲請勿飲酒 · 禁止酒駕</p>
+
+      <p class="text-[11px] text-muted/70">Interactive Salon Concept — Local Wishboard Powered by localStorage</p>
+
+    </div>
+
+  </footer>
+
+
+
+  <!-- 詳情抽屜 / Modal -->
+
+  <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+
+    <div class="relative w-full max-w-lg rounded-2xl border border-champagne/35 bg-panel p-6 sm:p-8 shadow-2xl">
+
+      <button id="close-modal" type="button" aria-label="關閉視窗" class="absolute top-4 right-4 rounded-lg border hairline p-1.5 text-muted hover:text-silver hover:border-champagne/50">
+
+        ✕
+
+      </button>
+
+      <p id="modal-kicker" class="text-[11px] uppercase tracking-[0.25em] text-champagne"></p>
+
+      <h3 id="modal-title" class="font-serif text-3xl text-silver mt-1"></h3>
+
+      <p id="modal-subtitle" class="text-xs sm:text-sm text-muted mt-1"></p>
+
+      <div class="champagne-line h-px w-full my-5"></div>
+
+      <div id="modal-body" class="space-y-4 text-sm leading-relaxed text-silver/90"></div>
+
+      <div class="mt-6 flex flex-wrap items-center justify-between gap-3 pt-4 border-t hairline">
+
+        <button id="modal-wish-btn" type="button" class="rounded-lg border border-champagne/50 px-4 py-2 text-xs tracking-wider text-champagne hover:bg-champagne hover:text-obsidian transition-colors">
+
+          以此品項去許願
+
+        </button>
+
+        <button id="modal-done-btn" type="button" class="rounded-lg bg-white/10 px-4 py-2 text-xs text-silver hover:bg-white/15 transition-colors">
+
+          關閉
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- 回到頂部按鈕 -->
+
+  <button id="back-to-top" type="button" aria-label="回到頂部"
+
+    class="fixed bottom-5 right-5 z-30 hidden rounded-full border border-champagne/40 bg-panel/90 p-3 text-champagne shadow-lg backdrop-blur hover:bg-champagne hover:text-obsidian transition-colors">
+
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+
+    </svg>
+
+  </button>
+
+
+
+  <script>
+
+    // ==================== 酒單與餐點資料 ====================
+
+    const MENU_DATA = {
+
+      cocktails: [
+
+        {
+
+          id: 'c-1',
+
+          category: 'cocktail',
+
+          name: 'Gioconda Signature',
+
+          en: 'Velvet Fig Negroni',
+
+          tag: '招牌調酒 · 微苦木質',
+
+          meta: '基酒：琴酒、黑無花果浸泡金巴利、甜苦艾酒',
+
+          taste: '前段帶熟黑無花果與焙茶香氣，中段苦韻圓潤不刺喉，尾韻留下雪松與可可豆微甜。',
+
+          story: '以低調微笑為靈感，把傳統 Negroni 的銳利草本收斂成絲絨般的夜晚開場。'
+
+        },
+
+        {
+
+          id: 'c-2',
+
+          category: 'cocktail',
+
+          name: 'Smoked Old Fashioned',
+
+          en: 'Applewood Old Fashioned',
+
+          tag: '經典重塑 · 煙燻焦糖',
+
+          meta: '基酒：波本威士忌、楓糖、安格式苦精',
+
+          taste: '蘋果木煙燻包覆焦糖與烤玉米甜香，冰塊融化後展現橙皮油質與溫潤辛香。',
+
+          story: '上桌前於玻璃鐘罩內輕燻，讓煙氣在杯壁停留片刻再緩緩散開。'
+
+        },
+
+        {
+
+          id: 'c-3',
+
+          category: 'cocktail',
+
+          name: 'Espresso Martini',
+
+          en: 'Nocturne Espresso',
+
+          tag: '咖啡調酒 · 絲滑濃郁',
+
+          meta: '基酒：伏特加、深焙義式濃縮、咖啡利口酒',
+
+          taste: '綿密 crema 口感如奶昔般滑順，帶黑巧克力、堅果與微苦咖啡尾韻。',
+
+          story: '適合想在深夜保持清醒、卻又渴望甜點感的客人。'
+
+        },
+
+        {
+
+          id: 'c-4',
+
+          category: 'cocktail',
+
+          name: 'Clarified Milk Punch',
+
+          en: 'Jasmine Milk Punch',
+
+          tag: '澄清系 · 清澈圓潤',
+
+          meta: '基酒：蘭姆酒、茉莉花茶、檸檬、牛奶澄清',
+
+          taste: '酒體晶瑩剔透卻擁有奶香厚度，柑橘酸度柔和，收尾乾淨帶白花香。',
+
+          story: '透過乳蛋白過濾去掉稜角，把熱帶果香與茶韻封存進透明酒液中。'
+
+        },
+
+        {
+
+          id: 'c-5',
+
+          category: 'cocktail',
+
+          name: 'French 75',
+
+          en: 'Salon 75',
+
+          tag: '氣泡柑橘 · 明亮輕盈',
+
+          meta: '基酒：倫敦琴酒、新鮮檸檬汁、香檳氣泡酒',
+
+          taste: '細緻氣泡推升杜松子與檸檬皮香氣，酸甜俐落，喚醒味蕾。',
+
+          story: '一戰時期誕生於巴黎的優雅氣泡經典，適合作為第一杯暖場。'
+
+        },
+
+        {
+
+          id: 'c-6',
+
+          category: 'cocktail',
+
+          name: 'Gimlet',
+
+          en: 'Yuzu Gimlet',
+
+          tag: '清爽草本 · 酸感俐落',
+
+          meta: '基酒：琴酒、自製柚子萊姆糖漿',
+
+          taste: '乾爽琴酒搭配日本柚子清香，酸度明亮、口感乾淨無負擔。',
+
+          story: '簡化到只剩烈酒與柑橘的純粹平衡，考驗基酒與比例的精準度。'
+
+        },
+
+        {
+
+          id: 'c-7',
+
+          category: 'cocktail',
+
+          name: 'Paper Plane',
+
+          en: 'Paper Plane',
+
+          tag: '平衡酸甜 · 草本柑橘',
+
+          meta: '基酒：波本威士忌、阿瑪羅草本酒、Aperol、檸檬',
+
+          taste: '四等份的精準交會，既有血橙與草本苦甜，也有波本的圓潤骨架。',
+
+          story: '現代經典代表作，不論喜歡威士忌或調酒的人都很容易產生共鳴。'
+
+        },
+
+        {
+
+          id: 'c-8',
+
+          category: 'cocktail',
+
+          name: 'Penicillin',
+
+          en: 'Smoky Penicillin',
+
+          tag: '薑辣煙燻 · 暖身療癒',
+
+          meta: '基酒：調和蘇格蘭威士忌、薑汁蜂蜜、檸檬、艾雷島漂浮',
+
+          taste: '鮮薑辛辣與蜂蜜甜潤先登場，最後由泥煤煙燻收尾，層次分明。',
+
+          story: '微涼雨夜裡最受歡迎的一杯，像替喉嚨披上一件羊毛大衣。'
+
+        },
+
+        {
+
+          id: 'c-9',
+
+          category: 'cocktail',
+
+          name: 'Whisky Sour',
+
+          en: 'Silken Sour',
+
+          tag: '綿密酸香 · 經典平衡',
+
+          meta: '基酒：裸麥威士忌、檸檬、糖、蛋白霜',
+
+          taste: '裸麥的辛香撐住明亮果酸，泡沫細緻滑順，尾韻帶淡淡香草。',
+
+          story: '搖盪時間決定質地，是一杯看似簡單卻最誠實的酒吧基本功。'
+
+        },
+
+        {
+
+          id: 'c-10',
+
+          category: 'cocktail',
+
+          name: 'Velvet Vesper',
+
+          en: 'Midnight Vesper',
+
+          tag: '冷冽俐落 · 柑橘草本',
+
+          meta: '基酒：琴酒、伏特加、Lillet Blanc、檸檬皮油',
+
+          taste: '冰涼銳利、酒感偏重，白葡萄酒香草與檸檬皮在舌尖留下清冽線條。',
+
+          story: '專為偏好高酒精度、少糖感與安靜對話的夜晚調配。'
+
+        }
+
+      ],
+
+      redWines: [
+
+        {
+
+          id: 'r-1',
+
+          category: 'red',
+
+          name: 'Château Margaux Style Blend',
+
+          en: 'Bordeaux · France',
+
+          tag: '紅酒 · 優雅結構',
+
+          meta: '產地：法國 波爾多（左岸）｜品種：Cabernet Sauvignon, Merlot',
+
+          taste: '黑醋栗、鉛筆芯與雪松香氣，單寧細緻緊密、酒體中高，尾韻沉穩。'
+
+        },
+
+        {
+
+          id: 'r-2',
+
+          category: 'red',
+
+          name: 'Barolo Serralunga',
+
+          en: 'Piedmont · Italy',
+
+          tag: '紅酒 · 花香與單寧',
+
+          meta: '產地：義大利 皮埃蒙特｜品種：Nebbiolo',
+
+          taste: '乾燥玫瑰、櫻桃、松露與柏油氣息，酸度明亮、單寧具有張力且持久。'
+
+        },
+
+        {
+
+          id: 'r-3',
+
+          category: 'red',
+
+          name: 'Côte de Nuits Village',
+
+          en: 'Burgundy · France',
+
+          tag: '紅酒 · 絲綢輕盈',
+
+          meta: '產地：法國 布根地｜品種：Pinot Noir',
+
+          taste: '覆盆莓、野草莓與森林落葉調性，單寧輕柔如絲，口感透明優雅。'
+
+        },
+
+        {
+
+          id: 'r-4',
+
+          category: 'red',
+
+          name: 'Uco Valley Malbec',
+
+          en: 'Mendoza · Argentina',
+
+          tag: '紅酒 · 濃郁果醬',
+
+          meta: '產地：阿根廷 門多薩｜品種：Malbec',
+
+          taste: '黑李、紫羅蘭與烘烤橡木香草，酒體飽滿、單寧圓潤好入口。'
+
+        }
+
+      ],
+
+      whiteWines: [
+
+        {
+
+          id: 'w-1',
+
+          category: 'white',
+
+          name: 'Chablis Premier Cru',
+
+          en: 'Burgundy · France',
+
+          tag: '白酒 · 礦石酸度',
+
+          meta: '產地：法國 夏布利｜品種：Chardonnay',
+
+          taste: '青蘋果、檸檬與濕潤石灰岩礦物感，酸度俐落純淨、不走厚重奶油路線。'
+
+        },
+
+        {
+
+          id: 'w-2',
+
+          category: 'white',
+
+          name: 'Mosel Kabinett Riesling',
+
+          en: 'Mosel · Germany',
+
+          tag: '白酒 · 清爽微甜',
+
+          meta: '產地：德國 摩澤爾｜品種：Riesling',
+
+          taste: '白桃、青檸與花蜜香氣，低酒精度搭配高酸度，甜美卻不膩口。'
+
+        },
+
+        {
+
+          id: 'w-3',
+
+          category: 'white',
+
+          name: 'Marlborough Reserve',
+
+          en: 'Marlborough · New Zealand',
+
+          tag: '白酒 · 奔放草本',
+
+          meta: '產地：紐西蘭 馬爾堡｜品種：Sauvignon Blanc',
+
+          taste: '百香果、葡萄柚與番茄葉清香，酸度活潑爽脆，非常適合搭炸物。'
+
+        },
+
+        {
+
+          id: 'w-4',
+
+          category: 'white',
+
+          name: 'Etna Bianco Superiore',
+
+          en: 'Sicily · Italy',
+
+          tag: '白酒 · 火山鹹感',
+
+          meta: '產地：義大利 西西里｜品種：Carricante',
+
+          taste: '白花、柑橘皮與火山岩微鹹尾韻，質地緊實、具有獨特餐酒張力。'
+
+        }
+
+      ],
+
+      whiskies: [
+
+        {
+
+          id: 'wh-1',
+
+          category: 'whisky',
+
+          name: 'Glenfiddich / Speyside 18Y',
+
+          en: 'Speyside · Scotland',
+
+          tag: '蘇格蘭 · 雪莉果乾',
+
+          meta: '產地：蘇格蘭 斯佩賽｜風格：單一麥芽（波本與雪莉桶熟成）',
+
+          taste: '烤蘋果、葡萄乾與肉桂香氣，口感滑順圓潤，尾韻帶溫和橡木辛香。'
+
+        },
+
+        {
+
+          id: 'wh-2',
+
+          category: 'whisky',
+
+          name: 'Ardbeg / Islay 10Y',
+
+          en: 'Islay · Scotland',
+
+          tag: '蘇格蘭 · 強烈泥煤',
+
+          meta: '產地：蘇格蘭 艾雷島｜風格：重泥煤單一麥芽',
+
+          taste: '海鹽、營火煙燻、黑胡椒與檸檬皮交錯，尾韻悠長且极具個性。'
+
+        },
+
+        {
+
+          id: 'wh-3',
+
+          category: 'whisky',
+
+          name: 'Highland Park 15Y',
+
+          en: 'Islands · Scotland',
+
+          tag: '蘇格蘭 · 石楠花蜜',
+
+          meta: '產地：蘇格蘭 奧克尼群島｜風格：平衡煙燻單一麥芽',
+
+          taste: '石楠花蜜、太妃糖與輕柔泥煤，酒體平衡，兼具優雅與厚度。'
+
+        },
+
+        {
+
+          id: 'wh-4',
+
+          category: 'whisky',
+
+          name: 'Yamazaki Distiller Reserve Style',
+
+          en: 'Osaka · Japan',
+
+          tag: '日本 · 水楢木香',
+
+          meta: '產地：日本 大阪｜風格：多桶勾兌單一麥芽',
+
+          taste: '白桃、草莓果醬與檀香木氣息，質地細膩，收尾乾淨帶東方木質。'
+
+        },
+
+        {
+
+          id: 'wh-5',
+
+          category: 'whisky',
+
+          name: 'Yoichi Single Malt',
+
+          en: 'Hokkaido · Japan',
+
+          tag: '日本 · 直火煤炭',
+
+          meta: '產地：日本 北海道｜風格：煤炭直火蒸餾單一麥芽',
+
+          taste: '海風鹹韻、烤鳳梨與煙燻堅果，結構紮實，尾韻俐落有勁。'
+
+        },
+
+        {
+
+          id: 'wh-6',
+
+          category: 'whisky',
+
+          name: 'Hibiki Harmony Style',
+
+          en: 'Honshu · Japan',
+
+          tag: '日本 · 花果調和',
+
+          meta: '產地：日本｜風格：調和威士忌',
+
+          taste: '橙花、蜂蜜與柔和木質，層次圓融，純飲或加一塊大冰球都合適。'
+
+        },
+
+        {
+
+          id: 'wh-7',
+
+          category: 'whisky',
+
+          name: 'Maker’s Mark Cask Style',
+
+          en: 'Kentucky · USA',
+
+          tag: '美國 · 小麥波本',
+
+          meta: '產地：美國 肯塔基｜風格：小麥波本威士忌',
+
+          taste: '焦糖布丁、香草莢與烤橡木，少了黑麥辣感，甜潤順口。'
+
+        },
+
+        {
+
+          id: 'wh-8',
+
+          category: 'whisky',
+
+          name: 'WhistlePig Rye Style',
+
+          en: 'Vermont · USA',
+
+          tag: '美國 · 辛香裸麥',
+
+          meta: '產地：美國 佛蒙特｜風格：高比例裸麥威士忌',
+
+          taste: '丁香、黑胡椒、柑橘皮與乾草本，架構銳利、尾韻乾爽。'
+
+        },
+
+        {
+
+          id: 'wh-9',
+
+          category: 'whisky',
+
+          name: 'Redbreast 12Y Pot Still',
+
+          en: 'Cork · Ireland',
+
+          tag: '愛爾蘭 · 單壺蒸餾',
+
+          meta: '產地：愛爾蘭｜風格：Single Pot Still',
+
+          taste: '奶油餅乾、鳳梨、烤榛果與輕微胡椒，口感極度油潤飽滿。'
+
+        },
+
+        {
+
+          id: 'wh-10',
+
+          category: 'whisky',
+
+          name: 'Green Spot Single Pot Still',
+
+          en: 'Midleton · Ireland',
+
+          tag: '愛爾蘭 · 青果清爽',
+
+          meta: '產地：愛爾蘭｜風格：單壺蒸餾威士忌',
+
+          taste: '青蘋果、大麥芽香與淡淡香料，輕盈明亮，適合威士忌新手探索。'
+
+        }
+
+      ],
+
+      bites: [
+
+        {
+
+          id: 'b-1',
+
+          category: 'bite',
+
+          name: '黑松露薯條',
+
+          en: 'Black Truffle Fries',
+
+          tag: '炸物 · 濃郁香氣',
+
+          meta: '口感：外酥內綿、松露油與帕瑪森起司香氣撲鼻',
+
+          taste: '搭配氣泡調酒或 Marlborough 白酒，能迅速切開油脂感。'
+
+        },
+
+        {
+
+          id: 'b-2',
+
+          category: 'bite',
+
+          name: '酥炸花枝圈',
+
+          en: 'Crispy Calamari Rings',
+
+          tag: '炸物 · 海味彈牙',
+
+          meta: '口感：薄粉炸衣酥脆不厚重，花枝Q彈鮮甜',
+
+          taste: '擠上檸檬角或搭白酒、Gimlet，清爽不搶酒香。'
+
+        },
+
+        {
+
+          id: 'b-3',
+
+          category: 'bite',
+
+          name: '帕瑪森雞米花',
+
+          en: 'Parmesan Popcorn Chicken',
+
+          tag: '炸物 · 蒜香多汁',
+
+          meta: '口感：醃漬入味、咬下保有肉汁，撒上起司與黑胡椒',
+
+          taste: '最適合搭配波本威士忌 Highball 或 Penicillin。'
+
+        },
+
+        {
+
+          id: 'b-4',
+
+          category: 'bite',
+
+          name: '莫札瑞拉炸起司條',
+
+          en: 'Herb Mozzarella Sticks',
+
+          tag: '炸物 · 拉絲濃郁',
+
+          meta: '口感：香草麵包粉金黃酥脆，內餡奶香濃郁、牽絲飽滿',
+
+          taste: '佐番茄羅勒沾醬，配紅酒或 Espresso Martini 都很對味。'
+
+        }
+
+      ]
+
+    };
+
+
+
+    const WISH_STORAGE_KEY = 'gioconda_wishboard_v1';
+
+    const DEFAULT_WISHES = [
+
+      {
+
+        id: 'w-demo-1',
+
+        nickname: '深夜旅人',
+
+        category: '調酒',
+
+        item: '焙茶琴酒費茲',
+
+        note: '希望保留一點焙茶焦香，氣泡感夠強，適合當第二杯。',
+
+        likes: 6,
+
+        liked: false,
+
+        isDemo: true,
+
+        createdAt: '今晚 22:15'
+
+      },
+
+      {
+
+        id: 'w-demo-2',
+
+        nickname: 'Mina',
+
+        category: '食物',
+
+        item: '明太子炸薯餅',
+
+        note: '想配白酒或香檳，微辣鹹香會很加分。',
+
+        likes: 9,
+
+        liked: false,
+
+        isDemo: true,
+
+        createdAt: '今晚 22:40'
+
+      },
+
+      {
+
+        id: 'w-demo-3',
+
+        nickname: 'Arthur',
+
+        category: '其他',
+
+        item: '黑膠爵士播放清單',
+
+        note: '希望深夜十一點後可以多一點 Bill Evans 與薩克斯風。',
+
+        likes: 4,
+
+        liked: false,
+
+        isDemo: true,
+
+        createdAt: '今晚 23:05'
+
+      }
+
+    ];
+
+
+
+    // ==================== 狀態管理 ====================
+
+    let activeCategory = 'all';
+
+    let searchQuery = '';
+
+    let activeWishFilter = '全部';
+
+    let currentModalItem = null;
+
+
+
+    function loadWishes() {
+
+      try {
+
+        const raw = localStorage.getItem(WISH_STORAGE_KEY);
+
+        if (!raw) {
+
+          localStorage.setItem(WISH_STORAGE_KEY, JSON.stringify(DEFAULT_WISHES));
+
+          return [...DEFAULT_WISHES];
+
+        }
+
+        const parsed = JSON.parse(raw);
+
+        return Array.isArray(parsed) ? parsed : [...DEFAULT_WISHES];
+
+      } catch (err) {
+
+        return [...DEFAULT_WISHES];
+
+      }
+
+    }
+
+
+
+    function saveWishes(list) {
+
+      try {
+
+        localStorage.setItem(WISH_STORAGE_KEY, JSON.stringify(list));
+
+      } catch (err) {
+
+        // 忽略儲存空間受限錯誤
+
+      }
+
+    }
+
+
+
+    let wishes = loadWishes();
+
+
+
+    // ==================== 卡片渲染 ====================
+
+    function escapeHtml(str = '') {
+
+      return String(str)
+
+        .replace(/&/g, '&amp;')
+
+        .replace(/</g, '&lt;')
+
+        .replace(/>/g, '&gt;')
+
+        .replace(/"/g, '&quot;')
+
+        .replace(/'/g, '&#039;');
+
+    }
+
+
+
+    function createCardHtml(item) {
+
+      return `
+
+        <article
+
+          tabindex="0"
+
+          data-id="${escapeHtml(item.id)}"
+
+          class="menu-card rounded-2xl p-5 sm:p-6 cursor-pointer focus:outline-none focus:border-champagne flex flex-col justify-between gap-4"
+
+        >
+
+          <div>
+
+            <div class="flex items-start justify-between gap-3">
+
+              <div>
+
+                <h4 class="font-serif text-xl sm:text-2xl text-silver leading-snug">${escapeHtml(item.name)}</h4>
+
+                <p class="text-xs text-muted mt-0.5">${escapeHtml(item.en)}</p>
+
+              </div>
+
+              <span class="shrink-0 rounded-full border border-champagne/30 bg-champagne/10 px-2.5 py-0.5 text-[11px] text-champagne">
+
+                ${escapeHtml(item.tag)}
+
+              </span>
+
+            </div>
+
+            <p class="text-xs text-champagne/80 mt-3">${escapeHtml(item.meta)}</p>
+
+            <p class="text-sm text-silver/85 mt-2.5 leading-relaxed">${escapeHtml(item.taste)}</p>
+
+          </div>
+
+          <div class="flex items-center justify-between pt-3 border-t hairline text-xs text-muted">
+
+            <span>查看詳情</span>
+
+            <span class="text-champagne">→</span>
+
+          </div>
+
+        </article>
+
+      `;
+
+    }
+
+
+
+    function matchesSearch(item, q) {
+
+      if (!q) return true;
+
+      const hay = `${item.name} ${item.en} ${item.tag} ${item.meta} ${item.taste} ${item.story || ''}`.toLowerCase();
+
+      return hay.includes(q.toLowerCase());
+
+    }
+
+
+
+    function renderMenu() {
+
+      const q = searchQuery.trim();
+
+      const lists = {
+
+        cocktails: MENU_DATA.cocktails.filter(i => matchesSearch(i, q)),
+
+        redWines: MENU_DATA.redWines.filter(i => matchesSearch(i, q)),
+
+        whiteWines: MENU_DATA.whiteWines.filter(i => matchesSearch(i, q)),
+
+        whiskies: MENU_DATA.whiskies.filter(i => matchesSearch(i, q)),
+
+        bites: MENU_DATA.bites.filter(i => matchesSearch(i, q)),
+
+      };
+
+
+
+      document.getElementById('cocktails-grid').innerHTML =
+
+        lists.cocktails.map(createCardHtml).join('') || '<p class="text-sm text-muted col-span-full py-4">沒有符合條件的調酒。</p>';
+
+      document.getElementById('red-wines-grid').innerHTML =
+
+        lists.redWines.map(createCardHtml).join('') || '<p class="text-sm text-muted col-span-full py-4">沒有符合條件的紅酒。</p>';
+
+      document.getElementById('white-wines-grid').innerHTML =
+
+        lists.whiteWines.map(createCardHtml).join('') || '<p class="text-sm text-muted col-span-full py-4">沒有符合條件的白酒。</p>';
+
+      document.getElementById('whisky-grid').innerHTML =
+
+        lists.whiskies.map(createCardHtml).join('') || '<p class="text-sm text-muted col-span-full py-4">沒有符合條件的威士忌。</p>';
+
+      document.getElementById('bites-grid').innerHTML =
+
+        lists.bites.map(createCardHtml).join('') || '<p class="text-sm text-muted col-span-full py-4">沒有符合條件的炸物小點。</p>';
+
+
+
+      // 分區顯示控制
+
+      const showCocktails = activeCategory === 'all' || activeCategory === 'cocktail';
+
+      const showRed = activeCategory === 'all' || activeCategory === 'red';
+
+      const showWhite = activeCategory === 'all' || activeCategory === 'white';
+
+      const showWhisky = activeCategory === 'all' || activeCategory === 'whisky';
+
+      const showBites = activeCategory === 'all' || activeCategory === 'bite';
+
+
+
+      document.getElementById('cocktails').classList.toggle('hidden', !showCocktails);
+
+      document.getElementById('wines').classList.toggle('hidden', !showRed && !showWhite);
+
+      document.getElementById('red-wine-block').classList.toggle('hidden', !showRed);
+
+      document.getElementById('white-wine-block').classList.toggle('hidden', !showWhite);
+
+      document.getElementById('whisky').classList.toggle('hidden', !showWhisky);
+
+      document.getElementById('bites').classList.toggle('hidden', !showBites);
+
+
+
+      // 篩選狀態列
+
+      const statusEl = document.getElementById('filter-status');
+
+      const statusText = document.getElementById('filter-status-text');
+
+      const totalMatched =
+
+        (showCocktails ? lists.cocktails.length : 0) +
+
+        (showRed ? lists.redWines.length : 0) +
+
+        (showWhite ? lists.whiteWines.length : 0) +
+
+        (showWhisky ? lists.whiskies.length : 0) +
+
+        (showBites ? lists.bites.length : 0);
+
+
+
+      if (activeCategory !== 'all' || q) {
+
+        statusEl.classList.remove('hidden');
+
+        statusText.textContent = `目前顯示 ${totalMatched} 項結果${q ? `（關鍵字：「${q}」）` : ''}`;
+
+      } else {
+
+        statusEl.classList.add('hidden');
+
+      }
+
+
+
+      document.getElementById('clear-search').classList.toggle('hidden', !q);
+
+    }
+
+
+
+    function findMenuItemById(id) {
+
+      const all = [
+
+        ...MENU_DATA.cocktails,
+
+        ...MENU_DATA.redWines,
+
+        ...MENU_DATA.whiteWines,
+
+        ...MENU_DATA.whiskies,
+
+        ...MENU_DATA.bites,
+
+      ];
+
+      return all.find(i => i.id === id) || null;
+
+    }
+
+
+
+    // ==================== 詳情 Modal ====================
+
+    const modal = document.getElementById('detail-modal');
+
+    function openModal(item) {
+
+      if (!item) return;
+
+      currentModalItem = item;
+
+      document.getElementById('modal-kicker').textContent = item.tag;
+
+      document.getElementById('modal-title').textContent = item.name;
+
+      document.getElementById('modal-subtitle').textContent = `${item.en} · ${item.meta}`;
+
+      document.getElementById('modal-body').innerHTML = `
+
+        <p><strong class="text-champagne font-medium">口感與風味：</strong>${escapeHtml(item.taste)}</p>
+
+        ${item.story ? `<p><strong class="text-champagne font-medium">酒單故事：</strong>${escapeHtml(item.story)}</p>` : ''}
+
+      `;
+
+      modal.classList.remove('hidden');
+
+      modal.classList.add('flex');
+
+    }
+
+
+
+    function closeModal() {
+
+      modal.classList.add('hidden');
+
+      modal.classList.remove('flex');
+
+      currentModalItem = null;
+
+    }
+
+
+
+    document.querySelector('main').addEventListener('click', (e) => {
+
+      const card = e.target.closest('.menu-card');
+
+      if (!card) return;
+
+      openModal(findMenuItemById(card.dataset.id));
+
+    });
+
+
+
+    document.querySelector('main').addEventListener('keydown', (e) => {
+
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+
+      const card = e.target.closest('.menu-card');
+
+      if (!card) return;
+
+      e.preventDefault();
+
+      openModal(findMenuItemById(card.dataset.id));
+
+    });
+
+
+
+    document.getElementById('close-modal').addEventListener('click', closeModal);
+
+    document.getElementById('modal-done-btn').addEventListener('click', closeModal);
+
+    modal.addEventListener('click', (e) => {
+
+      if (e.target === modal) closeModal();
+
+    });
+
+
+
+    document.getElementById('modal-wish-btn').addEventListener('click', () => {
+
+      if (!currentModalItem) return;
+
+      const itemName = currentModalItem.name;
+
+      const cat = currentModalItem.category === 'bite' ? '食物' : '調酒';
+
+      closeModal();
+
+      document.getElementById('wish-category').value = cat;
+
+      document.getElementById('wish-item').value = `${itemName}（風味延伸版）`;
+
+      document.getElementById('wishboard').scrollIntoView({ behavior: 'smooth' });
+
+      document.getElementById('wish-nickname').focus();
+
+    });
+
+
+
+    // ==================== 篩選與搜尋事件 ====================
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+
+      btn.addEventListener('click', () => {
+
+        activeCategory = btn.dataset.filter;
+
+        document.querySelectorAll('.filter-btn').forEach(b => {
+
+          const isActive = b === btn;
+
+          b.classList.toggle('border-champagne', isActive);
+
+          b.classList.toggle('bg-champagne', isActive);
+
+          b.classList.toggle('text-obsidian', isActive);
+
+          b.classList.toggle('font-medium', isActive);
+
+          b.classList.toggle('hairline', !isActive);
+
+          b.classList.toggle('text-silver', !isActive);
+
+        });
+
+        renderMenu();
+
+      });
+
+    });
+
+
+
+    const searchInput = document.getElementById('menu-search');
+
+    searchInput.addEventListener('input', (e) => {
+
+      searchQuery = e.target.value;
+
+      renderMenu();
+
+    });
+
+
+
+    document.getElementById('clear-search').addEventListener('click', () => {
+
+      searchQuery = '';
+
+      searchInput.value = '';
+
+      renderMenu();
+
+    });
+
+
+
+    document.getElementById('reset-filters').addEventListener('click', () => {
+
+      searchQuery = '';
+
+      searchInput.value = '';
+
+      document.querySelector('.filter-btn[data-filter="all"]').click();
+
+    });
+
+
+
+    // ==================== 許願留言板 ====================
+
+    function renderWishes() {
+
+      const filtered = activeWishFilter === '全部'
+
+        ? wishes
+
+        : wishes.filter(w => w.category === activeWishFilter);
+
+
+
+      document.getElementById('wish-count').textContent = `共 ${filtered.length} 則許願`;
+
+      const listEl = document.getElementById('wish-list');
+
+
+
+      if (!filtered.length) {
+
+        listEl.innerHTML = '<div class="rounded-xl border hairline bg-obsidian/60 p-6 text-center text-sm text-muted">這個分類目前還沒有許願，歡迎成為第一位。</div>';
+
+        return;
+
+      }
+
+
+
+      listEl.innerHTML = filtered.map(w => `
+
+        <div class="rounded-xl border hairline bg-obsidian/80 p-4 space-y-2.5">
+
+          <div class="flex flex-wrap items-center justify-between gap-2">
+
+            <div class="flex items-center gap-2">
+
+              <span class="font-medium text-sm text-silver">${escapeHtml(w.nickname)}</span>
+
+              <span class="rounded-full border border-champagne/30 bg-champagne/10 px-2 py-0.5 text-[11px] text-champagne">${escapeHtml(w.category)}</span>
+
+              ${w.isDemo ? '<span class="text-[10px] text-muted">範例</span>' : ''}
+
+            </div>
+
+            <span class="text-[11px] text-muted">${escapeHtml(w.createdAt)}</span>
+
+          </div>
+
+          <div class="font-serif text-xl text-champagne">${escapeHtml(w.item)}</div>
+
+          ${w.note ? `<p class="text-xs sm:text-sm text-silver/80 leading-relaxed">${escapeHtml(w.note)}</p>` : ''}
+
+          <div class="flex items-center justify-between pt-2 border-t hairline text-xs">
+
+            <button type="button" data-like-id="${escapeHtml(w.id)}" class="wish-like-btn inline-flex items-center gap-1.5 rounded-lg border ${w.liked ? 'border-champagne bg-champagne/15 text-champagne' : 'border-white/10 text-muted hover:text-silver'} px-2.5 py-1 transition-colors">
+
+              <span>♥</span>
+
+              <span>${w.likes}</span>
+
+            </button>
+
+            <button type="button" data-delete-id="${escapeHtml(w.id)}" class="wish-delete-btn text-muted hover:text-rose-300 transition-colors">
+
+              刪除
+
+            </button>
+
+          </div>
+
+        </div>
+
+      `).join('');
+
+    }
+
+
+
+    document.getElementById('wish-form').addEventListener('submit', (e) => {
+
+      e.preventDefault();
+
+      const nickname = document.getElementById('wish-nickname').value.trim();
+
+      const category = document.getElementById('wish-category').value;
+
+      const item = document.getElementById('wish-item').value.trim();
+
+      const note = document.getElementById('wish-note').value.trim();
+
+
+
+      if (!nickname || !item) return;
+
+
+
+      const now = new Date();
+
+      const timeStr = `${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`;
+
+
+
+      wishes.unshift({
+
+        id: `w-${Date.now()}`,
+
+        nickname,
+
+        category,
+
+        item,
+
+        note,
+
+        likes: 1,
+
+        liked: true,
+
+        isDemo: false,
+
+        createdAt: `剛剛 ${timeStr}`,
+
+      });
+
+
+
+      saveWishes(wishes);
+
+      renderWishes();
+
+
+
+      document.getElementById('wish-item').value = '';
+
+      document.getElementById('wish-note').value = '';
+
+
+
+      const fb = document.getElementById('wish-feedback');
+
+      fb.textContent = `已收到「${item}」的許願，並加入留言牆。`;
+
+      fb.classList.remove('hidden');
+
+      setTimeout(() => fb.classList.add('hidden'), 3200);
+
+    });
+
+
+
+    document.getElementById('wish-list').addEventListener('click', (e) => {
+
+      const likeBtn = e.target.closest('.wish-like-btn');
+
+      if (likeBtn) {
+
+        const target = wishes.find(w => w.id === likeBtn.dataset.likeId);
+
+        if (!target) return;
+
+        target.liked = !target.liked;
+
+        target.likes += target.liked ? 1 : -1;
+
+        saveWishes(wishes);
+
+        renderWishes();
+
+        return;
+
+      }
+
+
+
+      const delBtn = e.target.closest('.wish-delete-btn');
+
+      if (delBtn) {
+
+        wishes = wishes.filter(w => w.id !== delBtn.dataset.deleteId);
+
+        saveWishes(wishes);
+
+        renderWishes();
+
+      }
+
+    });
+
+
+
+    document.querySelectorAll('.wish-filter-btn').forEach(btn => {
+
+      btn.addEventListener('click', () => {
+
+        activeWishFilter = btn.dataset.wishFilter;
+
+        document.querySelectorAll('.wish-filter-btn').forEach(b => {
+
+          const active = b === btn;
+
+          b.classList.toggle('border-champagne', active);
+
+          b.classList.toggle('bg-champagne', active);
+
+          b.classList.toggle('text-obsidian', active);
+
+          b.classList.toggle('font-medium', active);
+
+          b.classList.toggle('hairline', !active);
+
+          b.classList.toggle('text-muted', !active);
+
+        });
+
+        renderWishes();
+
+      });
+
+    });
+
+
+
+    document.getElementById('reset-demo-wishes').addEventListener('click', () => {
+
+      wishes = [...DEFAULT_WISHES];
+
+      saveWishes(wishes);
+
+      renderWishes();
+
+      const fb = document.getElementById('wish-feedback');
+
+      fb.textContent = '已重設為預設範例留言。';
+
+      fb.classList.remove('hidden');
+
+      setTimeout(() => fb.classList.add('hidden'), 2400);
+
+    });
+
+
+
+    // ==================== 導覽、進度條與回到頂部 ====================
+
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+
+    });
+
+
+
+    const progressBar = document.getElementById('scroll-progress');
+
+    const backToTop = document.getElementById('back-to-top');
+
+    window.addEventListener('scroll', () => {
+
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+
+      progressBar.style.width = `${pct}%`;
+
+      backToTop.classList.toggle('hidden', window.scrollY < 420);
+
+    }, { passive: true });
+
+
+
+    backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+
+
+    // 初始化
+
+    renderMenu();
+
+    renderWishes();
+
+  </script>
+
+</body>
+
+</html><!DOCTYPE html>
+
+<html lang="zh-Hant" class="scroll-smooth">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>GIOCONDA — Nocturnal Cocktail & Whisky Salon</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=Noto+Serif+TC:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+
+    tailwind.config = {
+
+      theme: {
+
+        extend: {
+
+          colors: {
+
+            obsidian: '#0B0B0D',
+
+            charcoal: '#121216',
+
+            panel: '#16161B',
+
+            silver: '#D4D4D8',
+
+            muted: '#8E8E98',
+
+            champagne: '#C8B288',
+
+            champagneDim: 'rgba(200, 178, 136, 0.28)',
+
+          },
+
+          fontFamily: {
+
+            serif: ['"Cormorant Garamond"', '"Noto Serif TC"', 'serif'],
+
+            sans: ['"Inter"', '"Noto Serif TC"', 'sans-serif'],
+
+          },
+
+        },
+
+      },
+
+    };
+
+  </script>
+
+  <style>
+
+    :root {
+
+      color-scheme: dark;
+
+    }
+
+    body {
+
+      background-color: #0B0B0D;
+
+      color: #D4D4D8;
+
+      font-family: "Inter", "Noto Serif TC", sans-serif;
+
+      overflow-x: hidden;
+
+    }
+
+    /* 微妙的藝廊噪點與香檳金光暈 */
+
+    .gallery-bg {
+
+      background-image:
+
+        radial-gradient(circle at 50% 0%, rgba(200, 178, 136, 0.08), transparent 55%),
+
+        radial-gradient(circle at 85% 35%, rgba(255, 255, 255, 0.025), transparent 45%);
+
+    }
+
+    .menu-card {
+
+      background: linear-gradient(180deg, rgba(22, 22, 27, 0.92) 0%, rgba(15, 15, 19, 0.96) 100%);
+
+      border: 1px solid rgba(212, 212, 216, 0.11);
+
+      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+
+    }
+
+    .menu-card:hover {
+
+      transform: translateY(-3px);
+
+      border-color: rgba(200, 178, 136, 0.45);
+
+      box-shadow: 0 18px 36px -18px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(200, 178, 136, 0.12);
+
+    }
+
+    .hairline {
+
+      border-color: rgba(212, 212, 216, 0.12);
+
+    }
+
+    .champagne-line {
+
+      background: linear-gradient(90deg, transparent, rgba(200, 178, 136, 0.55), transparent);
+
+    }
+
+    /* 自訂捲軸 */
+
+    ::-webkit-scrollbar {
+
+      width: 8px;
+
+      height: 8px;
+
+    }
+
+    ::-webkit-scrollbar-track {
+
+      background: #0B0B0D;
+
+    }
+
+    ::-webkit-scrollbar-thumb {
+
+      background: #27272F;
+
+      border-radius: 9999px;
+
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+
+      background: #C8B288;
+
+    }
+
+  </style>
+
+</head>
+
+<body class="gallery-bg min-h-screen antialiased selection:bg-champagne/30 selection:text-white">
+
+
+
+  <!-- 頂部閱讀進度條 -->
+
+  <div class="fixed top-0 left-0 right-0 z-50 h-[2px] bg-white/5">
+
+    <div id="scroll-progress" class="h-full w-0 bg-champagne transition-[width] duration-150"></div>
+
+  </div>
+
+
+
+  <!-- 導覽列 -->
+
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-obsidian/80 border-b hairline">
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+
+      <a href="#hero" class="flex items-baseline gap-2.5 group shrink-0">
+
+        <span class="font-serif text-xl sm:text-2xl tracking-[0.26em] text-silver group-hover:text-champagne transition-colors">
+
+          GIOCONDA
+
+        </span>
+
+        <span class="hidden md:inline text-[11px] uppercase tracking-[0.22em] text-muted">Salon</span>
+
+      </a>
+
+
+
+      <nav aria-label="主要導覽" class="hidden lg:flex items-center gap-7 text-xs tracking-[0.18em] uppercase text-muted">
+
+        <a href="#cocktails" class="hover:text-champagne transition-colors">調酒</a>
+
+        <a href="#wines" class="hover:text-champagne transition-colors">紅白酒</a>
+
+        <a href="#whisky" class="hover:text-champagne transition-colors">威士忌</a>
+
+        <a href="#bites" class="hover:text-champagne transition-colors">炸物小點</a>
+
+        <a href="#wishboard" class="hover:text-champagne transition-colors">許願留言板</a>
+
+      </nav>
+
+
+
+      <div class="flex items-center gap-2">
+
+        <a href="#wishboard" class="rounded-full border border-champagne/40 px-3.5 py-1.5 text-xs tracking-[0.14em] text-champagne hover:bg-champagne hover:text-obsidian transition-colors">
+
+          我要許願
+
+        </a>
+
+        <button id="mobile-menu-btn" type="button" aria-label="開啟選單" class="lg:hidden rounded-lg border hairline p-2 text-silver hover:border-champagne/50">
+
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+
+          </svg>
+
+        </button>
+
+      </div>
+
+    </div>
+
+
+
+    <!-- 手機版導覽 -->
+
+    <div id="mobile-menu" class="hidden lg:hidden border-t hairline bg-obsidian/95 px-4 py-3">
+
+      <div class="flex flex-wrap gap-2 text-xs">
+
+        <a href="#cocktails" class="mobile-nav-link rounded-full border hairline px-3 py-1.5 text-silver hover:border-champagne/50">調酒</a>
+
+        <a href="#wines" class="mobile-nav-link rounded-full border hairline px-3 py-1.5 text-silver hover:border-champagne/50">紅白酒</a>
+
+        <a href="#whisky" class="mobile-nav-link rounded-full border hairline px-3 py-1.5 text-silver hover:border-champagne/50">威士忌</a>
+
+        <a href="#bites" class="mobile-nav-link rounded-full border hairline px-3 py-1.5 text-silver hover:border-champagne/50">炸物小點</a>
+
+        <a href="#wishboard" class="mobile-nav-link rounded-full border hairline px-3 py-1.5 text-silver hover:border-champagne/50">許願留言板</a>
+
+      </div>
+
+    </div>
+
+  </header>
+
+
+
+  <!-- Hero 主視覺 -->
+
+  <section id="hero" class="relative pt-20 pb-16 sm:pt-28 sm:pb-24 px-4 sm:px-6 border-b hairline">
+
+    <div class="max-w-4xl mx-auto text-center">
+
+      <p class="text-[11px] sm:text-xs uppercase tracking-[0.38em] text-champagne/90 mb-5">
+
+        Nocturnal Cocktail &amp; Whisky Salon
+
+      </p>
+
+      <h1 class="font-serif text-5xl sm:text-7xl md:text-8xl font-normal tracking-[0.22em] text-silver pl-[0.22em]">
+
+        GIOCONDA
+
+      </h1>
+
+      <div class="champagne-line h-px w-44 sm:w-64 mx-auto my-7"></div>
+
+      <p class="max-w-2xl mx-auto text-sm sm:text-base leading-relaxed text-muted font-light">
+
+        在靜謐的深色光影裡，為每一杯烈酒、每一款風土與每一口酥脆留白。
+
+        探索我們的深夜酒單，或於下方留下你想在下一季遇見的風味許願。
+
+      </p>
+
+
+
+      <!-- 快速統計 -->
+
+      <div class="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-2xl mx-auto text-left">
+
+        <div class="rounded-xl border hairline bg-panel/70 px-4 py-3">
+
+          <div class="font-serif text-2xl text-champagne">10</div>
+
+          <div class="text-xs text-muted mt-0.5">Signatures &amp; Classics</div>
+
+        </div>
+
+        <div class="rounded-xl border hairline bg-panel/70 px-4 py-3">
+
+          <div class="font-serif text-2xl text-champagne">4 + 4</div>
+
+          <div class="text-xs text-muted mt-0.5">Red &amp; White Wines</div>
+
+        </div>
+
+        <div class="rounded-xl border hairline bg-panel/70 px-4 py-3">
+
+          <div class="font-serif text-2xl text-champagne">10</div>
+
+          <div class="text-xs text-muted mt-0.5">Global Whiskies</div>
+
+        </div>
+
+        <div class="rounded-xl border hairline bg-panel/70 px-4 py-3">
+
+          <div class="font-serif text-2xl text-champagne">4</div>
+
+          <div class="text-xs text-muted mt-0.5">Crispy Night Bites</div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- 全站搜尋與分類篩選列 -->
+
+  <section class="sticky top-16 z-30 backdrop-blur-md bg-obsidian/85 border-b hairline">
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+
+      <div id="category-filters" class="flex items-center gap-2 overflow-x-auto pb-1 md:pb-0">
+
+        <button data-filter="all" class="filter-btn active rounded-full px-3.5 py-1.5 text-xs tracking-wider border border-champagne bg-champagne text-obsidian font-medium shrink-0 transition-colors">
+
+          全部酒單
+
+        </button>
+
+        <button data-filter="cocktail" class="filter-btn rounded-full px-3.5 py-1.5 text-xs tracking-wider border hairline text-silver hover:border-champagne/50 shrink-0 transition-colors">
+
+          調酒 (10)
+
+        </button>
+
+        <button data-filter="red" class="filter-btn rounded-full px-3.5 py-1.5 text-xs tracking-wider border hairline text-silver hover:border-champagne/50 shrink-0 transition-colors">
+
+          紅酒 (4)
+
+        </button>
+
+        <button data-filter="white" class="filter-btn rounded-full px-3.5 py-1.5 text-xs tracking-wider border hairline text-silver hover:border-champagne/50 shrink-0 transition-colors">
+
+          白酒 (4)
+
+        </button>
+
+        <button data-filter="whisky" class="filter-btn rounded-full px-3.5 py-1.5 text-xs tracking-wider border hairline text-silver hover:border-champagne/50 shrink-0 transition-colors">
+
+          威士忌 (10)
+
+        </button>
+
+        <button data-filter="bite" class="filter-btn rounded-full px-3.5 py-1.5 text-xs tracking-wider border hairline text-silver hover:border-champagne/50 shrink-0 transition-colors">
+
+          炸物小點 (4)
+
+        </button>
+
+      </div>
+
+
+
+      <div class="relative w-full md:w-72 shrink-0">
+
+        <input
+
+          id="menu-search"
+
+          type="search"
+
+          placeholder="搜尋酒款、產地、口感或炸物..."
+
+          class="w-full rounded-full bg-panel border hairline pl-9 pr-8 py-1.5 text-xs sm:text-sm text-silver placeholder:text-muted focus:outline-none focus:border-champagne/70"
+
+        />
+
+        <svg class="w-4 h-4 text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+
+        </svg>
+
+        <button id="clear-search" type="button" title="清除搜尋" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-muted hover:text-silver">
+
+          ✕
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- 主內容：酒單與炸物 -->
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-16 space-y-20">
+
+
+
+    <!-- 搜尋結果提示（僅在搜尋或篩選時顯示） -->
+
+    <div id="filter-status" class="hidden flex items-center justify-between rounded-xl border hairline bg-panel/60 px-4 py-3 text-xs sm:text-sm text-muted">
+
+      <span id="filter-status-text"></span>
+
+      <button id="reset-filters" type="button" class="text-champagne hover:underline ml-4 shrink-0">重設篩選</button>
+
+    </div>
+
+
+
+    <!-- 1. 調酒 -->
+
+    <section id="cocktails" data-section="cocktail" class="menu-section scroll-mt-32">
+
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-8 pb-4 border-b hairline">
+
+        <div>
+
+          <p class="text-[11px] uppercase tracking-[0.28em] text-champagne">01 / Cocktails</p>
+
+          <h2 class="font-serif text-3xl sm:text-4xl text-silver mt-1">調酒精選</h2>
+
+        </div>
+
+        <p class="text-xs text-muted">點擊任一酒款卡片，查看風味結構與調製故事</p>
+
+      </div>
+
+      <div id="cocktails-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+
+    </section>
+
+
+
+    <!-- 2. 紅白酒 -->
+
+    <section id="wines" data-section="wine" class="menu-section scroll-mt-32 space-y-12">
+
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b hairline">
+
+        <div>
+
+          <p class="text-[11px] uppercase tracking-[0.28em] text-champagne">02 / Cellar Selection</p>
+
+          <h2 class="font-serif text-3xl sm:text-4xl text-silver mt-1">紅酒與白酒</h2>
+
+        </div>
+
+        <p class="text-xs text-muted">各精選 4 款，標示產地、品種與口感輪廓</p>
+
+      </div>
+
+
+
+      <div id="red-wine-block" data-section="red" class="menu-section">
+
+        <h3 class="font-serif text-2xl text-silver mb-5 flex items-center gap-3">
+
+          <span class="w-2 h-2 rounded-full bg-champagne/80"></span>
+
+          紅酒 Red Wines
+
+        </h3>
+
+        <div id="red-wines-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+
+      </div>
+
+
+
+      <div id="white-wine-block" data-section="white" class="menu-section">
+
+        <h3 class="font-serif text-2xl text-silver mb-5 flex items-center gap-3">
+
+          <span class="w-2 h-2 rounded-full bg-silver/60"></span>
+
+          白酒 White Wines
+
+        </h3>
+
+        <div id="white-wines-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- 3. 威士忌 -->
+
+    <section id="whisky" data-section="whisky" class="menu-section scroll-mt-32">
+
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-8 pb-4 border-b hairline">
+
+        <div>
+
+          <p class="text-[11px] uppercase tracking-[0.28em] text-champagne">03 / Whisky Cabinet</p>
+
+          <h2 class="font-serif text-3xl sm:text-4xl text-silver mt-1">威士忌收藏</h2>
+
+        </div>
+
+        <p class="text-xs text-muted">涵蓋蘇格蘭、日本、美國與愛爾蘭產區</p>
+
+      </div>
+
+      <div id="whisky-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+
+    </section>
+
+
+
+    <!-- 4. 炸物小點 -->
+
+    <section id="bites" data-section="bite" class="menu-section scroll-mt-32">
+
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-8 pb-4 border-b hairline">
+
+        <div>
+
+          <p class="text-[11px] uppercase tracking-[0.28em] text-champagne">04 / Crispy Bites</p>
+
+          <h2 class="font-serif text-3xl sm:text-4xl text-silver mt-1">炸物小點</h2>
+
+        </div>
+
+        <p class="text-xs text-muted">現炸酥脆、份量俐落，專為佐酒而生</p>
+
+      </div>
+
+      <div id="bites-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+
+    </section>
+
+
+
+    <!-- 5. 互動許願留言板 -->
+
+    <section id="wishboard" class="scroll-mt-24 pt-6">
+
+      <div class="rounded-2xl border border-champagne/25 bg-panel/85 p-6 sm:p-10 shadow-2xl">
+
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 border-b hairline">
+
+          <div>
+
+            <p class="text-[11px] uppercase tracking-[0.28em] text-champagne">05 / Guest Wishboard</p>
+
+            <h2 class="font-serif text-3xl sm:text-4xl text-silver mt-1">許願留言板</h2>
+
+            <p class="text-xs sm:text-sm text-muted mt-2 max-w-xl">
+
+              今晚想喝哪一杯沒寫在酒單上的調酒？或是想配什麼炸物？留下你的許願，內容會保存在你的瀏覽器本機（localStorage）。
+
+            </p>
+
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+
+            <button id="reset-demo-wishes" type="button" class="rounded-lg border hairline px-3 py-1.5 text-xs text-muted hover:text-silver hover:border-champagne/50 transition-colors">
+
+              重設範例留言
+
+            </button>
+
+          </div>
+
+        </div>
+
+
+
+        <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+          <!-- 表單 -->
+
+          <form id="wish-form" class="lg:col-span-5 space-y-4">
+
+            <div>
+
+              <label for="wish-nickname" class="block text-xs uppercase tracking-wider text-muted mb-1.5">暱稱 *</label>
+
+              <input id="wish-nickname" type="text" required maxlength="24" placeholder="例如：深夜旅人 / Clara"
+
+                class="w-full rounded-xl bg-obsidian border hairline px-3.5 py-2.5 text-sm text-silver placeholder:text-muted/60 focus:outline-none focus:border-champagne" />
+
+            </div>
+
+
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+
+              <div>
+
+                <label for="wish-category" class="block text-xs uppercase tracking-wider text-muted mb-1.5">許願類別</label>
+
+                <select id="wish-category" class="w-full rounded-xl bg-obsidian border hairline px-3.5 py-2.5 text-sm text-silver focus:outline-none focus:border-champagne">
+
+                  <option value="調酒">調酒</option>
+
+                  <option value="食物">食物</option>
+
+                  <option value="其他">其他</option>
+
+                </select>
+
+              </div>
+
+              <div>
+
+                <label for="wish-item" class="block text-xs uppercase tracking-wider text-muted mb-1.5">想許願的品項 *</label>
+
+                <input id="wish-item" type="text" required maxlength="50" placeholder="例如：桂花烏龍琴酒通寧"
+
+                  class="w-full rounded-xl bg-obsidian border hairline px-3.5 py-2.5 text-sm text-silver placeholder:text-muted/60 focus:outline-none focus:border-champagne" />
+
+              </div>
+
+            </div>
+
+
+
+            <div>
+
+              <label for="wish-note" class="block text-xs uppercase tracking-wider text-muted mb-1.5">口感偏好或備註</label>
+
+              <textarea id="wish-note" rows="3" maxlength="180" placeholder="例如：希望酸度高一點、不要太甜，或想配松露薯條..."
+
+                class="w-full rounded-xl bg-obsidian border hairline px-3.5 py-2.5 text-sm text-silver placeholder:text-muted/60 focus:outline-none focus:border-champagne resize-none"></textarea>
+
+            </div>
+
+
+
+            <div id="wish-feedback" class="hidden rounded-lg border border-champagne/40 bg-champagne/10 px-3.5 py-2 text-xs text-champagne"></div>
+
+
+
+            <button type="submit" class="w-full rounded-xl bg-champagne text-obsidian font-medium py-2.5 text-sm tracking-wider hover:bg-champagne/90 transition-colors">
+
+              送出許願
+
+            </button>
+
+          </form>
+
+
+
+          <!-- 留言牆 -->
+
+          <div class="lg:col-span-7 space-y-4">
+
+            <div class="flex flex-wrap items-center justify-between gap-2">
+
+              <div id="wish-filters" class="flex flex-wrap items-center gap-1.5">
+
+                <button type="button" data-wish-filter="全部" class="wish-filter-btn rounded-full px-3 py-1 text-xs border border-champagne bg-champagne text-obsidian font-medium">全部</button>
+
+                <button type="button" data-wish-filter="調酒" class="wish-filter-btn rounded-full px-3 py-1 text-xs border hairline text-muted hover:text-silver">調酒</button>
+
+                <button type="button" data-wish-filter="食物" class="wish-filter-btn rounded-full px-3 py-1 text-xs border hairline text-muted hover:text-silver">食物</button>
+
+                <button type="button" data-wish-filter="其他" class="wish-filter-btn rounded-full px-3 py-1 text-xs border hairline text-muted hover:text-silver">其他</button>
+
+              </div>
+
+              <span id="wish-count" class="text-xs text-muted"></span>
+
+            </div>
+
+
+
+            <div id="wish-list" class="space-y-3 max-h-[520px] overflow-y-auto pr-1"></div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+
+  <!-- 頁尾 -->
+
+  <footer class="border-t hairline mt-16 py-10 px-4 sm:px-6 text-center text-xs text-muted">
+
+    <div class="max-w-4xl mx-auto space-y-2">
+
+      <div class="font-serif text-lg tracking-[0.28em] text-silver">GIOCONDA</div>
+
+      <p>理性飲酒 · 未滿十八歲請勿飲酒 · 禁止酒駕</p>
+
+      <p class="text-[11px] text-muted/70">Interactive Salon Concept — Local Wishboard Powered by localStorage</p>
+
+    </div>
+
+  </footer>
+
+
+
+  <!-- 詳情抽屜 / Modal -->
+
+  <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+
+    <div class="relative w-full max-w-lg rounded-2xl border border-champagne/35 bg-panel p-6 sm:p-8 shadow-2xl">
+
+      <button id="close-modal" type="button" aria-label="關閉視窗" class="absolute top-4 right-4 rounded-lg border hairline p-1.5 text-muted hover:text-silver hover:border-champagne/50">
+
+        ✕
+
+      </button>
+
+      <p id="modal-kicker" class="text-[11px] uppercase tracking-[0.25em] text-champagne"></p>
+
+      <h3 id="modal-title" class="font-serif text-3xl text-silver mt-1"></h3>
+
+      <p id="modal-subtitle" class="text-xs sm:text-sm text-muted mt-1"></p>
+
+      <div class="champagne-line h-px w-full my-5"></div>
+
+      <div id="modal-body" class="space-y-4 text-sm leading-relaxed text-silver/90"></div>
+
+      <div class="mt-6 flex flex-wrap items-center justify-between gap-3 pt-4 border-t hairline">
+
+        <button id="modal-wish-btn" type="button" class="rounded-lg border border-champagne/50 px-4 py-2 text-xs tracking-wider text-champagne hover:bg-champagne hover:text-obsidian transition-colors">
+
+          以此品項去許願
+
+        </button>
+
+        <button id="modal-done-btn" type="button" class="rounded-lg bg-white/10 px-4 py-2 text-xs text-silver hover:bg-white/15 transition-colors">
+
+          關閉
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- 回到頂部按鈕 -->
+
+  <button id="back-to-top" type="button" aria-label="回到頂部"
+
+    class="fixed bottom-5 right-5 z-30 hidden rounded-full border border-champagne/40 bg-panel/90 p-3 text-champagne shadow-lg backdrop-blur hover:bg-champagne hover:text-obsidian transition-colors">
+
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+
+    </svg>
+
+  </button>
+
+
+
+  <script>
+
+    // ==================== 酒單與餐點資料 ====================
+
+    const MENU_DATA = {
+
+      cocktails: [
+
+        {
+
+          id: 'c-1',
+
+          category: 'cocktail',
+
+          name: 'Gioconda Signature',
+
+          en: 'Velvet Fig Negroni',
+
+          tag: '招牌調酒 · 微苦木質',
+
+          meta: '基酒：琴酒、黑無花果浸泡金巴利、甜苦艾酒',
+
+          taste: '前段帶熟黑無花果與焙茶香氣，中段苦韻圓潤不刺喉，尾韻留下雪松與可可豆微甜。',
+
+          story: '以低調微笑為靈感，把傳統 Negroni 的銳利草本收斂成絲絨般的夜晚開場。'
+
+        },
+
+        {
+
+          id: 'c-2',
+
+          category: 'cocktail',
+
+          name: 'Smoked Old Fashioned',
+
+          en: 'Applewood Old Fashioned',
+
+          tag: '經典重塑 · 煙燻焦糖',
+
+          meta: '基酒：波本威士忌、楓糖、安格式苦精',
+
+          taste: '蘋果木煙燻包覆焦糖與烤玉米甜香，冰塊融化後展現橙皮油質與溫潤辛香。',
+
+          story: '上桌前於玻璃鐘罩內輕燻，讓煙氣在杯壁停留片刻再緩緩散開。'
+
+        },
+
+        {
+
+          id: 'c-3',
+
+          category: 'cocktail',
+
+          name: 'Espresso Martini',
+
+          en: 'Nocturne Espresso',
+
+          tag: '咖啡調酒 · 絲滑濃郁',
+
+          meta: '基酒：伏特加、深焙義式濃縮、咖啡利口酒',
+
+          taste: '綿密 crema 口感如奶昔般滑順，帶黑巧克力、堅果與微苦咖啡尾韻。',
+
+          story: '適合想在深夜保持清醒、卻又渴望甜點感的客人。'
+
+        },
+
+        {
+
+          id: 'c-4',
+
+          category: 'cocktail',
+
+          name: 'Clarified Milk Punch',
+
+          en: 'Jasmine Milk Punch',
+
+          tag: '澄清系 · 清澈圓潤',
+
+          meta: '基酒：蘭姆酒、茉莉花茶、檸檬、牛奶澄清',
+
+          taste: '酒體晶瑩剔透卻擁有奶香厚度，柑橘酸度柔和，收尾乾淨帶白花香。',
+
+          story: '透過乳蛋白過濾去掉稜角，把熱帶果香與茶韻封存進透明酒液中。'
+
+        },
+
+        {
+
+          id: 'c-5',
+
+          category: 'cocktail',
+
+          name: 'French 75',
+
+          en: 'Salon 75',
+
+          tag: '氣泡柑橘 · 明亮輕盈',
+
+          meta: '基酒：倫敦琴酒、新鮮檸檬汁、香檳氣泡酒',
+
+          taste: '細緻氣泡推升杜松子與檸檬皮香氣，酸甜俐落，喚醒味蕾。',
+
+          story: '一戰時期誕生於巴黎的優雅氣泡經典，適合作為第一杯暖場。'
+
+        },
+
+        {
+
+          id: 'c-6',
+
+          category: 'cocktail',
+
+          name: 'Gimlet',
+
+          en: 'Yuzu Gimlet',
+
+          tag: '清爽草本 · 酸感俐落',
+
+          meta: '基酒：琴酒、自製柚子萊姆糖漿',
+
+          taste: '乾爽琴酒搭配日本柚子清香，酸度明亮、口感乾淨無負擔。',
+
+          story: '簡化到只剩烈酒與柑橘的純粹平衡，考驗基酒與比例的精準度。'
+
+        },
+
+        {
+
+          id: 'c-7',
+
+          category: 'cocktail',
+
+          name: 'Paper Plane',
+
+          en: 'Paper Plane',
+
+          tag: '平衡酸甜 · 草本柑橘',
+
+          meta: '基酒：波本威士忌、阿瑪羅草本酒、Aperol、檸檬',
+
+          taste: '四等份的精準交會，既有血橙與草本苦甜，也有波本的圓潤骨架。',
+
+          story: '現代經典代表作，不論喜歡威士忌或調酒的人都很容易產生共鳴。'
+
+        },
+
+        {
+
+          id: 'c-8',
+
+          category: 'cocktail',
+
+          name: 'Penicillin',
+
+          en: 'Smoky Penicillin',
+
+          tag: '薑辣煙燻 · 暖身療癒',
+
+          meta: '基酒：調和蘇格蘭威士忌、薑汁蜂蜜、檸檬、艾雷島漂浮',
+
+          taste: '鮮薑辛辣與蜂蜜甜潤先登場，最後由泥煤煙燻收尾，層次分明。',
+
+          story: '微涼雨夜裡最受歡迎的一杯，像替喉嚨披上一件羊毛大衣。'
+
+        },
+
+        {
+
+          id: 'c-9',
+
+          category: 'cocktail',
+
+          name: 'Whisky Sour',
+
+          en: 'Silken Sour',
+
+          tag: '綿密酸香 · 經典平衡',
+
+          meta: '基酒：裸麥威士忌、檸檬、糖、蛋白霜',
+
+          taste: '裸麥的辛香撐住明亮果酸，泡沫細緻滑順，尾韻帶淡淡香草。',
+
+          story: '搖盪時間決定質地，是一杯看似簡單卻最誠實的酒吧基本功。'
+
+        },
+
+        {
+
+          id: 'c-10',
+
+          category: 'cocktail',
+
+          name: 'Velvet Vesper',
+
+          en: 'Midnight Vesper',
+
+          tag: '冷冽俐落 · 柑橘草本',
+
+          meta: '基酒：琴酒、伏特加、Lillet Blanc、檸檬皮油',
+
+          taste: '冰涼銳利、酒感偏重，白葡萄酒香草與檸檬皮在舌尖留下清冽線條。',
+
+          story: '專為偏好高酒精度、少糖感與安靜對話的夜晚調配。'
+
+        }
+
+      ],
+
+      redWines: [
+
+        {
+
+          id: 'r-1',
+
+          category: 'red',
+
+          name: 'Château Margaux Style Blend',
+
+          en: 'Bordeaux · France',
+
+          tag: '紅酒 · 優雅結構',
+
+          meta: '產地：法國 波爾多（左岸）｜品種：Cabernet Sauvignon, Merlot',
+
+          taste: '黑醋栗、鉛筆芯與雪松香氣，單寧細緻緊密、酒體中高，尾韻沉穩。'
+
+        },
+
+        {
+
+          id: 'r-2',
+
+          category: 'red',
+
+          name: 'Barolo Serralunga',
+
+          en: 'Piedmont · Italy',
+
+          tag: '紅酒 · 花香與單寧',
+
+          meta: '產地：義大利 皮埃蒙特｜品種：Nebbiolo',
+
+          taste: '乾燥玫瑰、櫻桃、松露與柏油氣息，酸度明亮、單寧具有張力且持久。'
+
+        },
+
+        {
+
+          id: 'r-3',
+
+          category: 'red',
+
+          name: 'Côte de Nuits Village',
+
+          en: 'Burgundy · France',
+
+          tag: '紅酒 · 絲綢輕盈',
+
+          meta: '產地：法國 布根地｜品種：Pinot Noir',
+
+          taste: '覆盆莓、野草莓與森林落葉調性，單寧輕柔如絲，口感透明優雅。'
+
+        },
+
+        {
+
+          id: 'r-4',
+
+          category: 'red',
+
+          name: 'Uco Valley Malbec',
+
+          en: 'Mendoza · Argentina',
+
+          tag: '紅酒 · 濃郁果醬',
+
+          meta: '產地：阿根廷 門多薩｜品種：Malbec',
+
+          taste: '黑李、紫羅蘭與烘烤橡木香草，酒體飽滿、單寧圓潤好入口。'
+
+        }
+
+      ],
+
+      whiteWines: [
+
+        {
+
+          id: 'w-1',
+
+          category: 'white',
+
+          name: 'Chablis Premier Cru',
+
+          en: 'Burgundy · France',
+
+          tag: '白酒 · 礦石酸度',
+
+          meta: '產地：法國 夏布利｜品種：Chardonnay',
+
+          taste: '青蘋果、檸檬與濕潤石灰岩礦物感，酸度俐落純淨、不走厚重奶油路線。'
+
+        },
+
+        {
+
+          id: 'w-2',
+
+          category: 'white',
+
+          name: 'Mosel Kabinett Riesling',
+
+          en: 'Mosel · Germany',
+
+          tag: '白酒 · 清爽微甜',
+
+          meta: '產地：德國 摩澤爾｜品種：Riesling',
+
+          taste: '白桃、青檸與花蜜香氣，低酒精度搭配高酸度，甜美卻不膩口。'
+
+        },
+
+        {
+
+          id: 'w-3',
+
+          category: 'white',
+
+          name: 'Marlborough Reserve',
+
+          en: 'Marlborough · New Zealand',
+
+          tag: '白酒 · 奔放草本',
+
+          meta: '產地：紐西蘭 馬爾堡｜品種：Sauvignon Blanc',
+
+          taste: '百香果、葡萄柚與番茄葉清香，酸度活潑爽脆，非常適合搭炸物。'
+
+        },
+
+        {
+
+          id: 'w-4',
+
+          category: 'white',
+
+          name: 'Etna Bianco Superiore',
+
+          en: 'Sicily · Italy',
+
+          tag: '白酒 · 火山鹹感',
+
+          meta: '產地：義大利 西西里｜品種：Carricante',
+
+          taste: '白花、柑橘皮與火山岩微鹹尾韻，質地緊實、具有獨特餐酒張力。'
+
+        }
+
+      ],
+
+      whiskies: [
+
+        {
+
+          id: 'wh-1',
+
+          category: 'whisky',
+
+          name: 'Glenfiddich / Speyside 18Y',
+
+          en: 'Speyside · Scotland',
+
+          tag: '蘇格蘭 · 雪莉果乾',
+
+          meta: '產地：蘇格蘭 斯佩賽｜風格：單一麥芽（波本與雪莉桶熟成）',
+
+          taste: '烤蘋果、葡萄乾與肉桂香氣，口感滑順圓潤，尾韻帶溫和橡木辛香。'
+
+        },
+
+        {
+
+          id: 'wh-2',
+
+          category: 'whisky',
+
+          name: 'Ardbeg / Islay 10Y',
+
+          en: 'Islay · Scotland',
+
+          tag: '蘇格蘭 · 強烈泥煤',
+
+          meta: '產地：蘇格蘭 艾雷島｜風格：重泥煤單一麥芽',
+
+          taste: '海鹽、營火煙燻、黑胡椒與檸檬皮交錯，尾韻悠長且极具個性。'
+
+        },
+
+        {
+
+          id: 'wh-3',
+
+          category: 'whisky',
+
+          name: 'Highland Park 15Y',
+
+          en: 'Islands · Scotland',
+
+          tag: '蘇格蘭 · 石楠花蜜',
+
+          meta: '產地：蘇格蘭 奧克尼群島｜風格：平衡煙燻單一麥芽',
+
+          taste: '石楠花蜜、太妃糖與輕柔泥煤，酒體平衡，兼具優雅與厚度。'
+
+        },
+
+        {
+
+          id: 'wh-4',
+
+          category: 'whisky',
+
+          name: 'Yamazaki Distiller Reserve Style',
+
+          en: 'Osaka · Japan',
+
+          tag: '日本 · 水楢木香',
+
+          meta: '產地：日本 大阪｜風格：多桶勾兌單一麥芽',
+
+          taste: '白桃、草莓果醬與檀香木氣息，質地細膩，收尾乾淨帶東方木質。'
+
+        },
+
+        {
+
+          id: 'wh-5',
+
+          category: 'whisky',
+
+          name: 'Yoichi Single Malt',
+
+          en: 'Hokkaido · Japan',
+
+          tag: '日本 · 直火煤炭',
+
+          meta: '產地：日本 北海道｜風格：煤炭直火蒸餾單一麥芽',
+
+          taste: '海風鹹韻、烤鳳梨與煙燻堅果，結構紮實，尾韻俐落有勁。'
+
+        },
+
+        {
+
+          id: 'wh-6',
+
+          category: 'whisky',
+
+          name: 'Hibiki Harmony Style',
+
+          en: 'Honshu · Japan',
+
+          tag: '日本 · 花果調和',
+
+          meta: '產地：日本｜風格：調和威士忌',
+
+          taste: '橙花、蜂蜜與柔和木質，層次圓融，純飲或加一塊大冰球都合適。'
+
+        },
+
+        {
+
+          id: 'wh-7',
+
+          category: 'whisky',
+
+          name: 'Maker’s Mark Cask Style',
+
+          en: 'Kentucky · USA',
+
+          tag: '美國 · 小麥波本',
+
+          meta: '產地：美國 肯塔基｜風格：小麥波本威士忌',
+
+          taste: '焦糖布丁、香草莢與烤橡木，少了黑麥辣感，甜潤順口。'
+
+        },
+
+        {
+
+          id: 'wh-8',
+
+          category: 'whisky',
+
+          name: 'WhistlePig Rye Style',
+
+          en: 'Vermont · USA',
+
+          tag: '美國 · 辛香裸麥',
+
+          meta: '產地：美國 佛蒙特｜風格：高比例裸麥威士忌',
+
+          taste: '丁香、黑胡椒、柑橘皮與乾草本，架構銳利、尾韻乾爽。'
+
+        },
+
+        {
+
+          id: 'wh-9',
+
+          category: 'whisky',
+
+          name: 'Redbreast 12Y Pot Still',
+
+          en: 'Cork · Ireland',
+
+          tag: '愛爾蘭 · 單壺蒸餾',
+
+          meta: '產地：愛爾蘭｜風格：Single Pot Still',
+
+          taste: '奶油餅乾、鳳梨、烤榛果與輕微胡椒，口感極度油潤飽滿。'
+
+        },
+
+        {
+
+          id: 'wh-10',
+
+          category: 'whisky',
+
+          name: 'Green Spot Single Pot Still',
+
+          en: 'Midleton · Ireland',
+
+          tag: '愛爾蘭 · 青果清爽',
+
+          meta: '產地：愛爾蘭｜風格：單壺蒸餾威士忌',
+
+          taste: '青蘋果、大麥芽香與淡淡香料，輕盈明亮，適合威士忌新手探索。'
+
+        }
+
+      ],
+
+      bites: [
+
+        {
+
+          id: 'b-1',
+
+          category: 'bite',
+
+          name: '黑松露薯條',
+
+          en: 'Black Truffle Fries',
+
+          tag: '炸物 · 濃郁香氣',
+
+          meta: '口感：外酥內綿、松露油與帕瑪森起司香氣撲鼻',
+
+          taste: '搭配氣泡調酒或 Marlborough 白酒，能迅速切開油脂感。'
+
+        },
+
+        {
+
+          id: 'b-2',
+
+          category: 'bite',
+
+          name: '酥炸花枝圈',
+
+          en: 'Crispy Calamari Rings',
+
+          tag: '炸物 · 海味彈牙',
+
+          meta: '口感：薄粉炸衣酥脆不厚重，花枝Q彈鮮甜',
+
+          taste: '擠上檸檬角或搭白酒、Gimlet，清爽不搶酒香。'
+
+        },
+
+        {
+
+          id: 'b-3',
+
+          category: 'bite',
+
+          name: '帕瑪森雞米花',
+
+          en: 'Parmesan Popcorn Chicken',
+
+          tag: '炸物 · 蒜香多汁',
+
+          meta: '口感：醃漬入味、咬下保有肉汁，撒上起司與黑胡椒',
+
+          taste: '最適合搭配波本威士忌 Highball 或 Penicillin。'
+
+        },
+
+        {
+
+          id: 'b-4',
+
+          category: 'bite',
+
+          name: '莫札瑞拉炸起司條',
+
+          en: 'Herb Mozzarella Sticks',
+
+          tag: '炸物 · 拉絲濃郁',
+
+          meta: '口感：香草麵包粉金黃酥脆，內餡奶香濃郁、牽絲飽滿',
+
+          taste: '佐番茄羅勒沾醬，配紅酒或 Espresso Martini 都很對味。'
+
+        }
+
+      ]
+
+    };
+
+
+
+    const WISH_STORAGE_KEY = 'gioconda_wishboard_v1';
+
+    const DEFAULT_WISHES = [
+
+      {
+
+        id: 'w-demo-1',
+
+        nickname: '深夜旅人',
+
+        category: '調酒',
+
+        item: '焙茶琴酒費茲',
+
+        note: '希望保留一點焙茶焦香，氣泡感夠強，適合當第二杯。',
+
+        likes: 6,
+
+        liked: false,
+
+        isDemo: true,
+
+        createdAt: '今晚 22:15'
+
+      },
+
+      {
+
+        id: 'w-demo-2',
+
+        nickname: 'Mina',
+
+        category: '食物',
+
+        item: '明太子炸薯餅',
+
+        note: '想配白酒或香檳，微辣鹹香會很加分。',
+
+        likes: 9,
+
+        liked: false,
+
+        isDemo: true,
+
+        createdAt: '今晚 22:40'
+
+      },
+
+      {
+
+        id: 'w-demo-3',
+
+        nickname: 'Arthur',
+
+        category: '其他',
+
+        item: '黑膠爵士播放清單',
+
+        note: '希望深夜十一點後可以多一點 Bill Evans 與薩克斯風。',
+
+        likes: 4,
+
+        liked: false,
+
+        isDemo: true,
+
+        createdAt: '今晚 23:05'
+
+      }
+
+    ];
+
+
+
+    // ==================== 狀態管理 ====================
+
+    let activeCategory = 'all';
+
+    let searchQuery = '';
+
+    let activeWishFilter = '全部';
+
+    let currentModalItem = null;
+
+
+
+    function loadWishes() {
+
+      try {
+
+        const raw = localStorage.getItem(WISH_STORAGE_KEY);
+
+        if (!raw) {
+
+          localStorage.setItem(WISH_STORAGE_KEY, JSON.stringify(DEFAULT_WISHES));
+
+          return [...DEFAULT_WISHES];
+
+        }
+
+        const parsed = JSON.parse(raw);
+
+        return Array.isArray(parsed) ? parsed : [...DEFAULT_WISHES];
+
+      } catch (err) {
+
+        return [...DEFAULT_WISHES];
+
+      }
+
+    }
+
+
+
+    function saveWishes(list) {
+
+      try {
+
+        localStorage.setItem(WISH_STORAGE_KEY, JSON.stringify(list));
+
+      } catch (err) {
+
+        // 忽略儲存空間受限錯誤
+
+      }
+
+    }
+
+
+
+    let wishes = loadWishes();
+
+
+
+    // ==================== 卡片渲染 ====================
+
+    function escapeHtml(str = '') {
+
+      return String(str)
+
+        .replace(/&/g, '&amp;')
+
+        .replace(/</g, '&lt;')
+
+        .replace(/>/g, '&gt;')
+
+        .replace(/"/g, '&quot;')
+
+        .replace(/'/g, '&#039;');
+
+    }
+
+
+
+    function createCardHtml(item) {
+
+      return `
+
+        <article
+
+          tabindex="0"
+
+          data-id="${escapeHtml(item.id)}"
+
+          class="menu-card rounded-2xl p-5 sm:p-6 cursor-pointer focus:outline-none focus:border-champagne flex flex-col justify-between gap-4"
+
+        >
+
+          <div>
+
+            <div class="flex items-start justify-between gap-3">
+
+              <div>
+
+                <h4 class="font-serif text-xl sm:text-2xl text-silver leading-snug">${escapeHtml(item.name)}</h4>
+
+                <p class="text-xs text-muted mt-0.5">${escapeHtml(item.en)}</p>
+
+              </div>
+
+              <span class="shrink-0 rounded-full border border-champagne/30 bg-champagne/10 px-2.5 py-0.5 text-[11px] text-champagne">
+
+                ${escapeHtml(item.tag)}
+
+              </span>
+
+            </div>
+
+            <p class="text-xs text-champagne/80 mt-3">${escapeHtml(item.meta)}</p>
+
+            <p class="text-sm text-silver/85 mt-2.5 leading-relaxed">${escapeHtml(item.taste)}</p>
+
+          </div>
+
+          <div class="flex items-center justify-between pt-3 border-t hairline text-xs text-muted">
+
+            <span>查看詳情</span>
+
+            <span class="text-champagne">→</span>
+
+          </div>
+
+        </article>
+
+      `;
+
+    }
+
+
+
+    function matchesSearch(item, q) {
+
+      if (!q) return true;
+
+      const hay = `${item.name} ${item.en} ${item.tag} ${item.meta} ${item.taste} ${item.story || ''}`.toLowerCase();
+
+      return hay.includes(q.toLowerCase());
+
+    }
+
+
+
+    function renderMenu() {
+
+      const q = searchQuery.trim();
+
+      const lists = {
+
+        cocktails: MENU_DATA.cocktails.filter(i => matchesSearch(i, q)),
+
+        redWines: MENU_DATA.redWines.filter(i => matchesSearch(i, q)),
+
+        whiteWines: MENU_DATA.whiteWines.filter(i => matchesSearch(i, q)),
+
+        whiskies: MENU_DATA.whiskies.filter(i => matchesSearch(i, q)),
+
+        bites: MENU_DATA.bites.filter(i => matchesSearch(i, q)),
+
+      };
+
+
+
+      document.getElementById('cocktails-grid').innerHTML =
+
+        lists.cocktails.map(createCardHtml).join('') || '<p class="text-sm text-muted col-span-full py-4">沒有符合條件的調酒。</p>';
+
+      document.getElementById('red-wines-grid').innerHTML =
+
+        lists.redWines.map(createCardHtml).join('') || '<p class="text-sm text-muted col-span-full py-4">沒有符合條件的紅酒。</p>';
+
+      document.getElementById('white-wines-grid').innerHTML =
+
+        lists.whiteWines.map(createCardHtml).join('') || '<p class="text-sm text-muted col-span-full py-4">沒有符合條件的白酒。</p>';
+
+      document.getElementById('whisky-grid').innerHTML =
+
+        lists.whiskies.map(createCardHtml).join('') || '<p class="text-sm text-muted col-span-full py-4">沒有符合條件的威士忌。</p>';
+
+      document.getElementById('bites-grid').innerHTML =
+
+        lists.bites.map(createCardHtml).join('') || '<p class="text-sm text-muted col-span-full py-4">沒有符合條件的炸物小點。</p>';
+
+
+
+      // 分區顯示控制
+
+      const showCocktails = activeCategory === 'all' || activeCategory === 'cocktail';
+
+      const showRed = activeCategory === 'all' || activeCategory === 'red';
+
+      const showWhite = activeCategory === 'all' || activeCategory === 'white';
+
+      const showWhisky = activeCategory === 'all' || activeCategory === 'whisky';
+
+      const showBites = activeCategory === 'all' || activeCategory === 'bite';
+
+
+
+      document.getElementById('cocktails').classList.toggle('hidden', !showCocktails);
+
+      document.getElementById('wines').classList.toggle('hidden', !showRed && !showWhite);
+
+      document.getElementById('red-wine-block').classList.toggle('hidden', !showRed);
+
+      document.getElementById('white-wine-block').classList.toggle('hidden', !showWhite);
+
+      document.getElementById('whisky').classList.toggle('hidden', !showWhisky);
+
+      document.getElementById('bites').classList.toggle('hidden', !showBites);
+
+
+
+      // 篩選狀態列
+
+      const statusEl = document.getElementById('filter-status');
+
+      const statusText = document.getElementById('filter-status-text');
+
+      const totalMatched =
+
+        (showCocktails ? lists.cocktails.length : 0) +
+
+        (showRed ? lists.redWines.length : 0) +
+
+        (showWhite ? lists.whiteWines.length : 0) +
+
+        (showWhisky ? lists.whiskies.length : 0) +
+
+        (showBites ? lists.bites.length : 0);
+
+
+
+      if (activeCategory !== 'all' || q) {
+
+        statusEl.classList.remove('hidden');
+
+        statusText.textContent = `目前顯示 ${totalMatched} 項結果${q ? `（關鍵字：「${q}」）` : ''}`;
+
+      } else {
+
+        statusEl.classList.add('hidden');
+
+      }
+
+
+
+      document.getElementById('clear-search').classList.toggle('hidden', !q);
+
+    }
+
+
+
+    function findMenuItemById(id) {
+
+      const all = [
+
+        ...MENU_DATA.cocktails,
+
+        ...MENU_DATA.redWines,
+
+        ...MENU_DATA.whiteWines,
+
+        ...MENU_DATA.whiskies,
+
+        ...MENU_DATA.bites,
+
+      ];
+
+      return all.find(i => i.id === id) || null;
+
+    }
+
+
+
+    // ==================== 詳情 Modal ====================
+
+    const modal = document.getElementById('detail-modal');
+
+    function openModal(item) {
+
+      if (!item) return;
+
+      currentModalItem = item;
+
+      document.getElementById('modal-kicker').textContent = item.tag;
+
+      document.getElementById('modal-title').textContent = item.name;
+
+      document.getElementById('modal-subtitle').textContent = `${item.en} · ${item.meta}`;
+
+      document.getElementById('modal-body').innerHTML = `
+
+        <p><strong class="text-champagne font-medium">口感與風味：</strong>${escapeHtml(item.taste)}</p>
+
+        ${item.story ? `<p><strong class="text-champagne font-medium">酒單故事：</strong>${escapeHtml(item.story)}</p>` : ''}
+
+      `;
+
+      modal.classList.remove('hidden');
+
+      modal.classList.add('flex');
+
+    }
+
+
+
+    function closeModal() {
+
+      modal.classList.add('hidden');
+
+      modal.classList.remove('flex');
+
+      currentModalItem = null;
+
+    }
+
+
+
+    document.querySelector('main').addEventListener('click', (e) => {
+
+      const card = e.target.closest('.menu-card');
+
+      if (!card) return;
+
+      openModal(findMenuItemById(card.dataset.id));
+
+    });
+
+
+
+    document.querySelector('main').addEventListener('keydown', (e) => {
+
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+
+      const card = e.target.closest('.menu-card');
+
+      if (!card) return;
+
+      e.preventDefault();
+
+      openModal(findMenuItemById(card.dataset.id));
+
+    });
+
+
+
+    document.getElementById('close-modal').addEventListener('click', closeModal);
+
+    document.getElementById('modal-done-btn').addEventListener('click', closeModal);
+
+    modal.addEventListener('click', (e) => {
+
+      if (e.target === modal) closeModal();
+
+    });
+
+
+
+    document.getElementById('modal-wish-btn').addEventListener('click', () => {
+
+      if (!currentModalItem) return;
+
+      const itemName = currentModalItem.name;
+
+      const cat = currentModalItem.category === 'bite' ? '食物' : '調酒';
+
+      closeModal();
+
+      document.getElementById('wish-category').value = cat;
+
+      document.getElementById('wish-item').value = `${itemName}（風味延伸版）`;
+
+      document.getElementById('wishboard').scrollIntoView({ behavior: 'smooth' });
+
+      document.getElementById('wish-nickname').focus();
+
+    });
+
+
+
+    // ==================== 篩選與搜尋事件 ====================
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+
+      btn.addEventListener('click', () => {
+
+        activeCategory = btn.dataset.filter;
+
+        document.querySelectorAll('.filter-btn').forEach(b => {
+
+          const isActive = b === btn;
+
+          b.classList.toggle('border-champagne', isActive);
+
+          b.classList.toggle('bg-champagne', isActive);
+
+          b.classList.toggle('text-obsidian', isActive);
+
+          b.classList.toggle('font-medium', isActive);
+
+          b.classList.toggle('hairline', !isActive);
+
+          b.classList.toggle('text-silver', !isActive);
+
+        });
+
+        renderMenu();
+
+      });
+
+    });
+
+
+
+    const searchInput = document.getElementById('menu-search');
+
+    searchInput.addEventListener('input', (e) => {
+
+      searchQuery = e.target.value;
+
+      renderMenu();
+
+    });
+
+
+
+    document.getElementById('clear-search').addEventListener('click', () => {
+
+      searchQuery = '';
+
+      searchInput.value = '';
+
+      renderMenu();
+
+    });
+
+
+
+    document.getElementById('reset-filters').addEventListener('click', () => {
+
+      searchQuery = '';
+
+      searchInput.value = '';
+
+      document.querySelector('.filter-btn[data-filter="all"]').click();
+
+    });
+
+
+
+    // ==================== 許願留言板 ====================
+
+    function renderWishes() {
+
+      const filtered = activeWishFilter === '全部'
+
+        ? wishes
+
+        : wishes.filter(w => w.category === activeWishFilter);
+
+
+
+      document.getElementById('wish-count').textContent = `共 ${filtered.length} 則許願`;
+
+      const listEl = document.getElementById('wish-list');
+
+
+
+      if (!filtered.length) {
+
+        listEl.innerHTML = '<div class="rounded-xl border hairline bg-obsidian/60 p-6 text-center text-sm text-muted">這個分類目前還沒有許願，歡迎成為第一位。</div>';
+
+        return;
+
+      }
+
+
+
+      listEl.innerHTML = filtered.map(w => `
+
+        <div class="rounded-xl border hairline bg-obsidian/80 p-4 space-y-2.5">
+
+          <div class="flex flex-wrap items-center justify-between gap-2">
+
+            <div class="flex items-center gap-2">
+
+              <span class="font-medium text-sm text-silver">${escapeHtml(w.nickname)}</span>
+
+              <span class="rounded-full border border-champagne/30 bg-champagne/10 px-2 py-0.5 text-[11px] text-champagne">${escapeHtml(w.category)}</span>
+
+              ${w.isDemo ? '<span class="text-[10px] text-muted">範例</span>' : ''}
+
+            </div>
+
+            <span class="text-[11px] text-muted">${escapeHtml(w.createdAt)}</span>
+
+          </div>
+
+          <div class="font-serif text-xl text-champagne">${escapeHtml(w.item)}</div>
+
+          ${w.note ? `<p class="text-xs sm:text-sm text-silver/80 leading-relaxed">${escapeHtml(w.note)}</p>` : ''}
+
+          <div class="flex items-center justify-between pt-2 border-t hairline text-xs">
+
+            <button type="button" data-like-id="${escapeHtml(w.id)}" class="wish-like-btn inline-flex items-center gap-1.5 rounded-lg border ${w.liked ? 'border-champagne bg-champagne/15 text-champagne' : 'border-white/10 text-muted hover:text-silver'} px-2.5 py-1 transition-colors">
+
+              <span>♥</span>
+
+              <span>${w.likes}</span>
+
+            </button>
+
+            <button type="button" data-delete-id="${escapeHtml(w.id)}" class="wish-delete-btn text-muted hover:text-rose-300 transition-colors">
+
+              刪除
+
+            </button>
+
+          </div>
+
+        </div>
+
+      `).join('');
+
+    }
+
+
+
+    document.getElementById('wish-form').addEventListener('submit', (e) => {
+
+      e.preventDefault();
+
+      const nickname = document.getElementById('wish-nickname').value.trim();
+
+      const category = document.getElementById('wish-category').value;
+
+      const item = document.getElementById('wish-item').value.trim();
+
+      const note = document.getElementById('wish-note').value.trim();
+
+
+
+      if (!nickname || !item) return;
+
+
+
+      const now = new Date();
+
+      const timeStr = `${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`;
+
+
+
+      wishes.unshift({
+
+        id: `w-${Date.now()}`,
+
+        nickname,
+
+        category,
+
+        item,
+
+        note,
+
+        likes: 1,
+
+        liked: true,
+
+        isDemo: false,
+
+        createdAt: `剛剛 ${timeStr}`,
+
+      });
+
+
+
+      saveWishes(wishes);
+
+      renderWishes();
+
+
+
+      document.getElementById('wish-item').value = '';
+
+      document.getElementById('wish-note').value = '';
+
+
+
+      const fb = document.getElementById('wish-feedback');
+
+      fb.textContent = `已收到「${item}」的許願，並加入留言牆。`;
+
+      fb.classList.remove('hidden');
+
+      setTimeout(() => fb.classList.add('hidden'), 3200);
+
+    });
+
+
+
+    document.getElementById('wish-list').addEventListener('click', (e) => {
+
+      const likeBtn = e.target.closest('.wish-like-btn');
+
+      if (likeBtn) {
+
+        const target = wishes.find(w => w.id === likeBtn.dataset.likeId);
+
+        if (!target) return;
+
+        target.liked = !target.liked;
+
+        target.likes += target.liked ? 1 : -1;
+
+        saveWishes(wishes);
+
+        renderWishes();
+
+        return;
+
+      }
+
+
+
+      const delBtn = e.target.closest('.wish-delete-btn');
+
+      if (delBtn) {
+
+        wishes = wishes.filter(w => w.id !== delBtn.dataset.deleteId);
+
+        saveWishes(wishes);
+
+        renderWishes();
+
+      }
+
+    });
+
+
+
+    document.querySelectorAll('.wish-filter-btn').forEach(btn => {
+
+      btn.addEventListener('click', () => {
+
+        activeWishFilter = btn.dataset.wishFilter;
+
+        document.querySelectorAll('.wish-filter-btn').forEach(b => {
+
+          const active = b === btn;
+
+          b.classList.toggle('border-champagne', active);
+
+          b.classList.toggle('bg-champagne', active);
+
+          b.classList.toggle('text-obsidian', active);
+
+          b.classList.toggle('font-medium', active);
+
+          b.classList.toggle('hairline', !active);
+
+          b.classList.toggle('text-muted', !active);
+
+        });
+
+        renderWishes();
+
+      });
+
+    });
+
+
+
+    document.getElementById('reset-demo-wishes').addEventListener('click', () => {
+
+      wishes = [...DEFAULT_WISHES];
+
+      saveWishes(wishes);
+
+      renderWishes();
+
+      const fb = document.getElementById('wish-feedback');
+
+      fb.textContent = '已重設為預設範例留言。';
+
+      fb.classList.remove('hidden');
+
+      setTimeout(() => fb.classList.add('hidden'), 2400);
+
+    });
+
+
+
+    // ==================== 導覽、進度條與回到頂部 ====================
+
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+
+    });
+
+
+
+    const progressBar = document.getElementById('scroll-progress');
+
+    const backToTop = document.getElementById('back-to-top');
+
+    window.addEventListener('scroll', () => {
+
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+
+      progressBar.style.width = `${pct}%`;
+
+      backToTop.classList.toggle('hidden', window.scrollY < 420);
+
+    }, { passive: true });
+
+
+
+    backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+
+
+    // 初始化
+
+    renderMenu();
+
+    renderWishes();
+
+  </script>
+
+</body>
+
+</html>
